@@ -89,6 +89,8 @@ botonContinuar.addEventListener("click", () => {
             title: "Elige un barbero",
             text: "Selecciona un barbero para poder continuar.",
         });
+    } else {
+        window.location.href = "reservar-horario.html";
     }
 });
 

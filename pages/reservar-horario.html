@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="../assets/icon/logo-2.jpg">
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/box-model.css">
+    <link rel="stylesheet" href="../css/reservar-cita.css">
+    <script type="module" src="../js/horario.js"></script>
+
+    <title>Elegir horario | Pepe's Barberia</title>
+</head>
+
+<body>
+    <main>
+        <h1 class="reservar__titulo">Elige fecha y hora</h1>
+        <a class="reservar__flecha--regresar" href="reservar-barbero.html" aria-label="Regresar a barberos"></a>
+
+        <section class="horario">
+            <h2 class="horario__subtitulo">Día</h2>
+            <div class="horario__dias" id="dias-lista"></div>
+
+            <h2 class="horario__subtitulo">Mañana</h2>
+            <div class="horario__horas" id="horas-manana"></div>
+
+            <h2 class="horario__subtitulo">Tarde</h2>
+            <div class="horario__horas" id="horas-tarde"></div>
+        </section>
+
+        <aside class="panel__lateral">
+            <section class="barberia">
+                <img class="barberia__logo" src="../assets/icon/logo-2.jpg" alt="Logo de Barbas Barberia">
+                <h2 class="barberia__nombre">Barbas Barberia</h2>
+
+                <p class="barberia__resenas"> 4.7
+                    <span class="barberia__estrellas" role="img" aria-label="4.7 de 5 estrellas"></span>
+                    1,389 reseñas
+                </p>
+
+                <p class="barberia__direccion">Allende 1560, colonia Perla, C.P. 23040</p>
+            </section>
+
+            <section class="resumen">
+                <h2 class="resumen__titulo">Resumen</h2>
+                <ul class="resumen__lista" id="resumen-lista"></ul>
+            </section>
+            <button class="lateral__continuar" type="button">Continuar</button>
+        </aside>
+    </main>
+
+    <template id="tpl-dia">
+        <div class="horario__opcion">
+            <input class="horario__radio" type="radio" name="dia">
+            <label class="horario__etiqueta">
+                <span class="horario__nombre-dia"></span>
+                <b class="horario__numero"></b>
+            </label>
+        </div>
+    </template>
+
+    <template id="tpl-hora">
+        <div class="horario__opcion">
+            <input class="horario__radio" type="radio" name="hora">
+            <label class="horario__etiqueta"></label>
+        </div>
+    </template>
+</body>
+
+</html>

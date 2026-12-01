@@ -57,11 +57,16 @@ try {
                         responder(['error' => 'No se encontró el servicio'], 404);
                         }
                         
-                        $stmt = $pdo->prepare('UPDATE servicios SET nombre = :nombre, duracion = :duracion, 
-                        precio = :precio WHERE id = :id');
-                        
-                        $stmt->execute(['nombre' => $nombre, 'duracion' => $duracion, 'precio' => $precio, 'id' => $id]);
-                        responder(['id' => $id, 'nombre' => $nombre, 'duracion' => $duracion, 'precio' => $precio]);
+                        $existe = $pdo->prepare('SELECT id FROM servicios WHERE id = :id');
+                        $existe->execute(['id' => $id]);
+                        if (!$existe->fetch()) {
+                            responder(['error' => 'No se encontró el servicio'], 404);
+                            }
+                            
+                            $stmt = $pdo->prepare('UPDATE servicios SET nombre = :nombre, duracion = :duracion, precio = :precio WHERE id = :id');
+                            $stmt->execute(['nombre' => $nombre, 'duracion' => $duracion, 'precio' => $precio, 'id' => $id]);
+                             responder(['id' => $id, 'nombre' => $nombre, 'duracion' => $duracion, 'precio' => $precio]);
+                             break;
 
             case 'DELETE':
                 if ($id === null) {
@@ -83,4 +88,4 @@ try {
         }catch (PDOException $e) {
             error_log($e->getMessage());
             responder(['error' => 'Error interno del servidor'], 500);
-    }
+}

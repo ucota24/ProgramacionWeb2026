@@ -357,6 +357,75 @@ main {
     color: rgb(200, 50, 50);
 }
 
+.horario {
+    grid-area: lista;
+}
+
+.horario__subtitulo {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.horario__dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: var(--espaciado-c);
+}
+
+.horario__horas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+    margin-bottom: var(--espaciado-c);
+}
+
+.horario__opcion {
+    position: relative;
+}
+
+.horario__radio {
+    position: absolute;
+    opacity: 0;
+
+    &:checked + .horario__etiqueta {
+        background-color: var(--tarjeta-activa);
+    }
+
+    &:focus-visible + .horario__etiqueta {
+        outline: 3px solid cornflowerblue;
+        outline-offset: 2px;
+    }
+
+    &:disabled + .horario__etiqueta {
+        opacity: 0.4;
+        text-decoration: line-through;
+        cursor: not-allowed;
+    }
+}
+
+.horario__etiqueta {
+    display: block;
+    padding: 10px 0;
+    text-align: center;
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.horario__nombre-dia {
+    display: block;
+    font-size: 0.8rem;
+}
+
+.horario__numero {
+    display: block;
+    font-size: 1.1rem;
+}
+
 @media (min-width: 1024px) {
     main {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
