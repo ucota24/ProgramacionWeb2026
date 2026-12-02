@@ -2,36 +2,42 @@
     { 
          "id": "angel-torres", 
         "nombre": "Angel Torres", 
-        "foto": "barbero1.jpg" 
+        "foto": "barbero1.jpg", 
+        "especialidad": "Cortes Clasicos"
     },
 
     { 
         "id": "roberto-aguilar", 
         "nombre": "Roberto Aguilar", 
-        "foto": "barbero2.jpg" 
+        "foto": "barbero2.jpg",
+        "especialidad": "Fades y Degradados"
     },
 
     { 
         "id": "luna-ramirez", 
         "nombre": "Luna Ramirez", 
-        "foto": "barbero3.jpg" 
+        "foto": "barbero3.jpg",
+        "especialidad": "Limpieza Facial"
     },
 
     { 
         "id": "alexis-mendoza", 
         "nombre": "Alexis Mendoza", 
-        "foto": "barbero4.jpg" 
+        "foto": "barbero4.jpg",
+        "especialidad": "Barbas y Perfilado"
     },
 
     { 
         "id": "victor-salgado", 
         "nombre": "Victor Salgado", 
-        "foto": "barbero5.jpg" 
+        "foto": "barbero5.jpg",
+        "especialidad": "Tinte y Peinados"
     },
 
     { 
         "id": "mario-cardenas", 
         "nombre": "Mario Cardenas", 
-        "foto": "barbero6.jpg" 
+        "foto": "barbero6.jpg",
+        "especialidad": "Cortes Modernos"
     }
 ]

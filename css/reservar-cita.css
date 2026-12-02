@@ -61,7 +61,7 @@ main {
     opacity: 0;
 
     &:checked + .servicio {
-        background-color: rgb(225, 225, 255);
+        background-color: rgb(137, 128, 116, 0.520);
     }
 
     &:focus-visible + .servicio {
@@ -83,11 +83,13 @@ main {
     border: 1px solid var(--borde);
     color: var(--texto);
     border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.08);
     cursor: pointer;
     transition: background-color 0.20s, transform 0.20s;
 
     &:hover{
         background-color: var(--tarjeta-hover);
+        box-shadow: 0 6px 14px rgba(0,0,0,.2);
         transform: translate(5px);
     }
 
@@ -239,6 +241,7 @@ main {
 
     &:hover{
          background-color: var(--panel-hover);
+         transform: scale(1.06);
     }
 }
 
@@ -267,7 +270,7 @@ main {
     opacity: 0;
 
     &:checked + .barbero {
-        background-color: rgb(225, 225, 255);
+        background-color: rgb(137, 128, 116, 0.500);
     }
 
     &:focus-visible + .barbero {
@@ -283,15 +286,15 @@ main {
     align-items: center;
     gap: 8px;
     padding: var(--espaciado-s);
-    background-color: var(--color-blanco);
-    border: 1px solid var(--color-negro);
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
     border-radius: 10px;
     text-align: center;
     cursor: pointer;
     transition: background-color 0.1s, transform 0.1s;
 
     &:hover {
-        background-color: rgb(245, 245, 245);
+        background-color: var(--tarjeta-hover);
         transform: translateY(-4px);
     }
 }
@@ -310,7 +313,6 @@ main {
 
 .barbero__info {
     font-size: 0.8rem;
-    text-decoration: underline;
     color: var(--texto-suave);
 }
 
@@ -390,7 +392,7 @@ main {
     opacity: 0;
 
     &:checked + .horario__etiqueta {
-        background-color: var(--tarjeta-activa);
+        background-color: rgb(137, 128, 116, 0.500);
     }
 
     &:focus-visible + .horario__etiqueta {

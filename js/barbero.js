@@ -25,6 +25,7 @@ const renderBarberos = (barberos) => {
         foto.src = `../assets/img/${b.foto}`;
         foto.alt = `Foto de ${b.nombre}`;
         clon.querySelector(".barbero__nombre").textContent = b.nombre;
+        clon.querySelector(".barbero__info").textContent = b.especialidad;
 
         lista.append(clon);
     });
@@ -48,7 +49,7 @@ const crearItem = (nombre, detalle) => {
 
 const renderResumen = (b) => {
     const items = [];
-    if (servicio) items.push(crearItem(servicio.nombre, `${servicio.duracion} | ${servicio.precio} $`));
+    if (servicio) items.push(crearItem(servicio.nombre, `${servicio.duracion} | $${servicio.precio} MXN`));
     if (b) items.push(crearItem(b.nombre, "Barbero"));
     resumenLista.replaceChildren(...items);
 };

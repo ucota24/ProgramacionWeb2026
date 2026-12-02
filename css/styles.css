@@ -182,7 +182,7 @@ body {
 }
 
 .reservar__flecha--regresar::before {
-    content: "↩";
+    content: "↩\FE0E";
 }
 
 /* BASE TABLET EN ADELANTE*/

@@ -39,7 +39,7 @@ const nombreDia = (valor) =>
 
 const renderResumen = () => {
     const items = [];
-    if (servicio) items.push(crearItem(servicio.nombre, `${servicio.duracion} | ${servicio.precio} $`));
+    if (servicio) items.push(crearItem(servicio.nombre, `${servicio.duracion} | $${servicio.precio} MXN`));
     if (barbero) items.push(crearItem(barbero.nombre, "Barbero"));
     if (horario.dia && horario.hora) items.push(crearItem(nombreDia(horario.dia), horario.hora));
     resumenLista.replaceChildren(...items);

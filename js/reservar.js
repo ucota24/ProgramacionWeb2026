@@ -25,7 +25,7 @@ const renderServicios = (servicios) => {
         radio.value = s.id;
         etiqueta.htmlFor = `servicio-${s.id}`;
         clon.querySelector(".servicio__nombre").textContent = s.nombre;
-        clon.querySelector(".servicio__detalle").textContent = `${s.duracion} | ${s.precio} $`;
+        clon.querySelector(".servicio__detalle").textContent = `${s.duracion} | $${s.precio} MXN`;
 
         lista.append(clon);
     });
@@ -41,7 +41,7 @@ const renderResumen = (s) => {
 
     const detalle = document.createElement("span");
     detalle.className = "resumen__detalle";
-    detalle.textContent = `${s.duracion} | ${s.precio} $`;
+    detalle.textContent = `${s.duracion} | $${s.precio} MXN`;
 
     item.append(nombre, detalle);
     resumenLista.replaceChildren(item);

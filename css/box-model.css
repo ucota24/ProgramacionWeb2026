@@ -16,12 +16,12 @@
     --fondo-inicio: rgba(36, 36, 36, 0.747);
     --panel: rgb(217, 217, 217);
     --panel-hover: rgb(190, 190, 190);
-    --tarjeta: var(--color-blanco);
-    --tarjeta-hover: rgb(245, 245, 245);
+    --tarjeta: rgb(217, 217, 217, 0.550);
+    --tarjeta-hover: rgb(137, 128, 116, 0.350);
     --tarjeta-activa: rgb(225, 225, 255);
     --texto: var(--color-negro);
-    --texto-suave: rgb(110, 110, 110);
-    --borde: var(--color-negro);
+    --texto-suave: rgb(80, 80, 80);
+    --borde: rgb(217, 217, 217);
 
     /*PAGINA PRICIPAL*/
     --card-fondo: var(--color-blanco);
@@ -41,7 +41,7 @@ body.oscuro {
     --tarjeta-activa: rgb(50, 50, 90);
     --texto: var(--color-blanco);
     --texto-suave: rgb(170, 170, 170);
-    --borde: var(--color-blanco);
+    --borde: rgb(66, 68, 72);
     --franja-fondo: rgb(24, 25, 27);
 
     --card-fondo: rgb(59, 61, 64);
