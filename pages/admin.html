@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="../assets/icon/logo.jpg">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/box-model.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script type="module" src="../js/admin.js"></script>
+    <title>Barbas Barberia | Panel de administración</title>
+</head>
+
+<body>
+    <main class="admin" id="admin-contenido" hidden>
+        <header class="admin__encabezado">
+            <h1 class="admin__titulo">Panel de administración</h1>
+            <button class="boton" id="cerrar-sesion" type="button">Cerrar sesión</button>
+        </header>
+
+                <section class="admin__seccion">
+            <h2 class="admin__subtitulo" id="form-titulo">Agregar servicio</h2>
+
+            <form class="admin__form" id="form-servicio" novalidate>
+                <input type="hidden" name="id">
+
+                <div class="admin__campo">
+                    <label for="servicio-nombre">Nombre</label>
+                    <input class="admin__entrada" type="text" id="servicio-nombre" name="nombre">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="servicio-duracion">Duración</label>
+                    <input class="admin__entrada" type="text" id="servicio-duracion" name="duracion">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="servicio-precio">Precio</label>
+                    <input class="admin__entrada" type="number" id="servicio-precio" name="precio">
+                </div>
+
+                <span class="admin__error" id="servicio-error"></span>
+
+                <div class="admin__acciones">
+                    <button class="boton" type="submit">Guardar</button>
+                    <button class="boton" type="button" id="cancelar-edicion" hidden>Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin__seccion">
+            <h2 class="admin__subtitulo">Servicios</h2>
+
+            <div class="admin__tabla-contenedor">
+                <table class="admin__tabla">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Duración</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="servicios-tabla"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <template id="tpl-fila">
+        <tr>
+            <td class="fila__nombre"></td>
+            <td class="fila__duracion"></td>
+            <td class="fila__precio"></td>
+            <td>
+                <button class="boton" type="button" data-accion="editar">Editar</button>
+                <button class="boton" type="button" data-accion="eliminar">Eliminar</button>
+            </td>
+        </tr>
+    </template>
+
+</body>
+
+</html>

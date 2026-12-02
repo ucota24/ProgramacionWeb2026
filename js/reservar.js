@@ -3,8 +3,6 @@ import Swal from "../node_modules/sweetalert2/dist/sweetalert2.esm.all.js";
 const lista = document.querySelector("#servicios-lista");
 const plantilla = document.querySelector("#tpl-servicio");
 const resumenLista = document.querySelector("#resumen-lista");
-const formNuevo = document.querySelector("#form-nuevo");
-const errorNuevo = document.querySelector("#nuevo-error");
 
 let servicios = [];
 
@@ -72,33 +70,6 @@ lista.addEventListener("change", (evento) => {
     const elegido = servicios.find((s) => String(s.id) === evento.target.value);
     renderResumen(elegido);
     localStorage.setItem("servicio", JSON.stringify(elegido));
-});
-
-formNuevo.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    errorNuevo.textContent = "";
-
-    const datos = Object.fromEntries(new FormData(formNuevo));
-    datos.precio = Number(datos.precio);
-
-    try {
-        const respuesta = await fetch("../api/servicios.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(datos),
-        });
-        const resultado = await respuesta.json();
-
-        if (!respuesta.ok) {
-            errorNuevo.textContent = resultado.error;
-            return;
-        }
-
-        formNuevo.reset();
-        cargarServicios();
-    } catch (error) {
-        errorNuevo.textContent = "No se pudo conectar con el servidor. Intenta de nuevo.";
-    }
 });
 
 const botonContinuar = document.querySelector(".lateral__continuar");

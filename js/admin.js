@@ -1,0 +1,151 @@
+import Swal from "../node_modules/sweetalert2/dist/sweetalert2.esm.all.js";
+
+const contenido = document.querySelector("#admin-contenido");
+const botonSalir = document.querySelector("#cerrar-sesion");
+const form = document.querySelector("#form-servicio");
+const formTitulo = document.querySelector("#form-titulo");
+const errorForm = document.querySelector("#servicio-error");
+const botonCancelar = document.querySelector("#cancelar-edicion");
+const tabla = document.querySelector("#servicios-tabla");
+const plantilla = document.querySelector("#tpl-fila");
+
+let servicios = [];
+
+const mostrarEstado = (mensaje) => {
+    const fila = document.createElement("tr");
+    const celda = document.createElement("td");
+    celda.colSpan = 4;
+    celda.textContent = mensaje;
+    fila.append(celda);
+    tabla.replaceChildren(fila);
+};
+
+const renderTabla = () => {
+    tabla.replaceChildren();
+    servicios.forEach((s) => {
+        const clon = plantilla.content.cloneNode(true);
+        clon.querySelector("tr").dataset.id = s.id;
+        clon.querySelector(".fila__nombre").textContent = s.nombre;
+        clon.querySelector(".fila__duracion").textContent = s.duracion;
+        clon.querySelector(".fila__precio").textContent = `$${s.precio} MXN`;
+        tabla.append(clon);
+    });
+};
+
+const cargarServicios = async () => {
+    mostrarEstado("Cargando servicios...");
+
+    try {
+        const respuesta = await fetch("../api/servicios.php");
+        if (!respuesta.ok) throw new Error("No se pudo leer la API");
+        servicios = await respuesta.json();
+        renderTabla();
+    } catch (error) {
+        mostrarEstado("No se pudieron cargar los servicios. Intenta de nuevo más tarde.");
+    }
+};
+
+const entrarEdicion = (s) => {
+    form.elements.id.value = s.id;
+    form.elements.nombre.value = s.nombre;
+    form.elements.duracion.value = s.duracion;
+    form.elements.precio.value = s.precio;
+    formTitulo.textContent = "Editar servicio";
+    botonCancelar.hidden = false;
+    form.elements.nombre.focus();
+};
+
+const salirEdicion = () => {
+    form.reset();
+    form.elements.id.value = "";
+    formTitulo.textContent = "Agregar servicio";
+    botonCancelar.hidden = true;
+    errorForm.textContent = "";
+};
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorForm.textContent = "";
+
+    const datos = Object.fromEntries(new FormData(form));
+    const editando = datos.id !== "";
+    datos.precio = Number(datos.precio);
+
+    try {
+        const respuesta = await fetch(
+            editando ? `../api/servicios.php?id=${datos.id}` : "../api/servicios.php",
+            {
+                method: editando ? "PUT" : "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(datos),
+            }
+        );
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            errorForm.textContent = resultado.error;
+            return;
+        }
+
+        salirEdicion();
+        cargarServicios();
+    } catch (error) {
+        errorForm.textContent = "No se pudo conectar con el servidor. Intenta de nuevo.";
+    }
+});
+
+botonCancelar.addEventListener("click", salirEdicion);
+
+tabla.addEventListener("click", async (e) => {
+    const boton = e.target.closest("button");
+    if (!boton) return;
+
+    const id = boton.closest("tr").dataset.id;
+    const servicio = servicios.find((s) => String(s.id) === id);
+
+    if (boton.dataset.accion === "editar") {
+        entrarEdicion(servicio);
+    }
+
+    if (boton.dataset.accion === "eliminar") {
+        const { isConfirmed } = await Swal.fire({
+            icon: "warning",
+            title: "¿Eliminar servicio?",
+            text: servicio.nombre,
+            showCancelButton: true,
+            confirmButtonText: "Eliminar",
+            cancelButtonText: "Cancelar",
+        });
+        if (!isConfirmed) return;
+
+        try {
+            const respuesta = await fetch(`../api/servicios.php?id=${id}`, { method: "DELETE" });
+            if (!respuesta.ok) throw new Error("No se pudo eliminar");
+            cargarServicios();
+        } catch (error) {
+            Swal.fire({
+                icon: "error",
+                title: "No se pudo eliminar el servicio",
+                text: "Intenta de nuevo.",
+            });
+        }
+    }
+});
+
+const verificarSesion = async () => {
+    try {
+        const respuesta = await fetch("../api/sesion.php");
+        if (!respuesta.ok) throw new Error("Sin sesión");
+        contenido.hidden = false;
+        cargarServicios();
+    } catch (error) {
+        window.location.href = "login.html";
+    }
+};
+
+botonSalir.addEventListener("click", async () => {
+    await fetch("../api/logout.php", { method: "POST" });
+    window.location.href = "login.html";
+});
+
+verificarSesion();
