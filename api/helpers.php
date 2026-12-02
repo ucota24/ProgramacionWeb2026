@@ -32,3 +32,22 @@ function validarServicio(array $datos): array
 
     return [$nombre, $duracion, (float) $precio];
 }
+
+function iniciarSesion(): void
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+}
+
+function requerirAdmin(): void
+{
+    iniciarSesion();
+
+    if (!isset($_SESSION['usuario_id'])) {
+        responder(['error' => 'Debes iniciar sesión'], 401);
+    }
+    if ($_SESSION['rol'] !== 'admin') {
+        responder(['error' => 'No tienes permiso'], 403);
+    }
+}

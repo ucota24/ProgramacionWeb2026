@@ -23,4 +23,15 @@ INSERT INTO servicios (nombre, duracion, precio) VALUES
   ('Exfoliación facial', '15 minutos', 200),
   ('Corte normal + Arreglo de barba', '1 hora 15 minutos', 420),
   ('Corte normal + Mascara negra', '1 hora 15 minutos', 350),
-  ('Paquete Pepe''s', '1 hora 30 minutos', 500);
+  ('Paquete Premium', '1 hora 30 minutos', 500);
+
+  CREATE TABLE IF NOT EXISTS usuarios (
+  id       INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre   VARCHAR(100) NOT NULL,
+  email    VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  rol      VARCHAR(20)  NOT NULL DEFAULT 'cliente'
+);
+
+INSERT INTO usuarios (nombre, email, password, rol)
+VALUES ('Administrador', 'admin@barberia.com', '$2y$12$dHthvEGTobVMDmCCIQeS5efM8L9J9YC3BhHgKKI5lrGh3uZjfnhgq', 'admin');

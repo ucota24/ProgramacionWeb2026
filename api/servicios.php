@@ -32,6 +32,7 @@ try {
             break;
             
             case 'POST':
+                requerirAdmin();
                 [$nombre, $duracion, $precio] = validarServicio(leerJson());
                 $stmt = $pdo->prepare('INSERT INTO servicios (nombre, duracion, precio) 
                 VALUES (:nombre, :duracion, :precio)');
@@ -44,6 +45,7 @@ try {
                 break;
 
             case 'PUT':
+                requerirAdmin();
                 if ($id === null) {
                     responder(['error' => 'Falta el id'], 400);
                     }
@@ -69,6 +71,7 @@ try {
                              break;
 
             case 'DELETE':
+                requerirAdmin();
                 if ($id === null) {
                     responder(['error' => 'Falta el id'], 400);
                     }
