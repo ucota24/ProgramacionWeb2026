@@ -15,6 +15,21 @@ CREATE TABLE servicios (
   precio   DECIMAL(8,2) NOT NULL
 );
 
+CREATE TABLE barberos (
+  id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre       VARCHAR(100) NOT NULL,
+  especialidad VARCHAR(100) NOT NULL,
+  foto         VARCHAR(100) NOT NULL
+);
+
+INSERT INTO barberos (nombre, especialidad, foto) VALUES
+  ('Angel Torres', 'Experto en fades', 'barbero1.jpg'),
+  ('Roberto Aguilar', 'Diseño de barba', 'barbero2.jpg'),
+  ('Luna Ramirez', 'Cortes clásicos', 'barbero3.jpg'),
+  ('Alexis Mendoza', 'Afeitado con navaja', 'barbero4.jpg'),
+  ('Victor Salgado', 'Cortes para niños', 'barbero5.jpg'),
+  ('Mario Cardenas', 'Limpieza facial', 'barbero6.jpg');
+
 INSERT INTO servicios (nombre, duracion, precio) VALUES
   ('Corte normal', '45 minutos', 250),
   ('Arreglo de barba', '30 minutos', 200),
@@ -31,6 +46,7 @@ INSERT INTO servicios (nombre, duracion, precio) VALUES
   email    VARCHAR(150) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,
   rol      VARCHAR(20)  NOT NULL DEFAULT 'cliente'
+  telefono VARCHAR(20)  NULL
 );
 
 INSERT INTO usuarios (nombre, email, password, rol)

@@ -121,6 +121,12 @@ botonContinuar.addEventListener("click", () => {
             title: "Elige día y hora",
             text: "Selecciona un día y una hora para poder continuar.",
         });
+    } else {
+        Swal.fire({
+            icon: "success",
+            title: "¡Cita reservada!",
+            text: `Te esperamos el ${nombreDia(horario.dia)} a las ${horario.hora}.`,
+        });
     }
 });
 

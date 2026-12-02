@@ -51,3 +51,22 @@ function requerirAdmin(): void
         responder(['error' => 'No tienes permiso'], 403);
     }
 }
+
+function validarBarbero(array $datos): array
+{
+    $nombre       = trim($datos['nombre'] ?? '');
+    $especialidad = trim($datos['especialidad'] ?? '');
+    $foto         = trim($datos['foto'] ?? '');
+
+    if (mb_strlen($nombre) < 3) {
+        responder(['error' => 'El nombre debe tener al menos 3 caracteres'], 422);
+    }
+    if ($especialidad === '') {
+        responder(['error' => 'La especialidad es obligatoria'], 422);
+    }
+    if (!preg_match('/^[\w-]+\.(jpg|jpeg|png|webp)$/i', $foto)) {
+        responder(['error' => 'La foto debe ser el nombre de una imagen, por ejemplo barbero1.jpg'], 422);
+    }
+
+    return [$nombre, $especialidad, $foto];
+}
