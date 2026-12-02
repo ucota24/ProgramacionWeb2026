@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../css/box-model.css">
     <link rel="stylesheet" href="../css/admin.css">
     <script type="module" src="../js/admin.js"></script>
+    <script type="module" src="../js/admin-barberos.js"></script>
+    
     <title>Barbas Barberia | Panel de administración</title>
 </head>
 
@@ -67,6 +69,54 @@
             </div>
         </section>
 
+        <section class="admin__seccion">
+            <h2 class="admin__subtitulo" id="barbero-form-titulo">Agregar barbero</h2>
+
+            <form class="admin__form" id="form-barbero" novalidate>
+                <input type="hidden" name="id">
+
+                <div class="admin__campo">
+                    <label for="barbero-nombre">Nombre</label>
+                    <input class="admin__entrada" type="text" id="barbero-nombre" name="nombre">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="barbero-especialidad">Especialidad</label>
+                    <input class="admin__entrada" type="text" id="barbero-especialidad" name="especialidad">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="barbero-foto">Foto (nombre del archivo)</label>
+                    <input class="admin__entrada" type="text" id="barbero-foto" name="foto" placeholder="barbero1.jpg">
+                </div>
+
+                <span class="admin__error" id="barbero-error"></span>
+
+                <div class="admin__acciones">
+                    <button class="boton" type="submit">Guardar</button>
+                    <button class="boton" type="button" id="cancelar-barbero" hidden>Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin__seccion">
+            <h2 class="admin__subtitulo">Barberos</h2>
+
+            <div class="admin__tabla-contenedor">
+                <table class="admin__tabla">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Especialidad</th>
+                            <th>Foto</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="barberos-tabla"></tbody>
+                </table>
+            </div>
+        </section>
+
     </main>
 
     <template id="tpl-fila">
@@ -74,6 +124,18 @@
             <td class="fila__nombre"></td>
             <td class="fila__duracion"></td>
             <td class="fila__precio"></td>
+            <td>
+                <button class="boton" type="button" data-accion="editar">Editar</button>
+                <button class="boton" type="button" data-accion="eliminar">Eliminar</button>
+            </td>
+        </tr>
+    </template>
+
+    <template id="tpl-fila-barbero">
+        <tr>
+            <td class="fila__nombre"></td>
+            <td class="fila__especialidad"></td>
+            <td class="fila__foto"></td>
             <td>
                 <button class="boton" type="button" data-accion="editar">Editar</button>
                 <button class="boton" type="button" data-accion="eliminar">Eliminar</button>
