@@ -1,3 +1,5 @@
+import Swal from "../node_modules/sweetalert2/dist/sweetalert2.esm.all.js";
+
 import { esNombreValido, esCorreoValido, esContrasenaValida, esTelefonoValido } from "./validators.js";
 import { limpiarErrores, mostrarErroresNativos } from "./ui.js";
 
@@ -19,9 +21,9 @@ const validarTelefono = (campo) => {
     campo.setCustomValidity(esTelefonoValido(campo.value) ? "" : "Debe tener 10 dígitos");
 };
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    limpiarErrores(form);
+    limpiarErrores(form);   
 
     validarNombre(form.elements.nombre);
     validarCorreo(form.elements.correo);
@@ -34,6 +36,16 @@ form.addEventListener("submit", (e) => {
     }
 
     const datos = Object.fromEntries(new FormData(form));
+    
+    await Swal.fire({
+        icon: "success",
+        title: "¡Gracias por registrarte!",
+        text: "Recibimos tus datos.",
+        confirmButtonText: "Ir al inicio",
+    });
+
+    form.reset();
+    window.location.href = "../index.html";
 });
 
 
