@@ -39,4 +39,38 @@ listaEquipo.addEventListener("click", (e) => {
     localStorage.setItem("barbero", JSON.stringify(barbero));
 });
 
+const plantillaEquipo = document.querySelector("#tpl-equipo");
+
+const mostrarEstadoEquipo = (mensaje) => {
+    const item = document.createElement("li");
+    item.textContent = mensaje;
+    listaEquipo.replaceChildren(item);
+};
+
+const cargarEquipo = async () => {
+    mostrarEstadoEquipo("Cargando equipo...");
+
+    try {
+        const respuesta = await fetch("api/barberos.php");
+        if (!respuesta.ok) throw new Error("No se pudo leer la API");
+        const barberos = await respuesta.json();
+
+        listaEquipo.replaceChildren();
+        barberos.forEach((b) => {
+            const clon = plantillaEquipo.content.cloneNode(true);
+            clon.querySelector(".equipo__enlace").dataset.id = b.id;
+            const foto = clon.querySelector(".equipo__foto");
+            foto.src = `assets/img/${b.foto}`;
+            foto.alt = `Foto de ${b.nombre}`;
+            clon.querySelector(".equipo__nombre").textContent = b.nombre;
+            clon.querySelector(".equipo__especialidad").textContent = b.especialidad;
+            listaEquipo.append(clon);
+        });
+    } catch (error) {
+        mostrarEstadoEquipo("No se pudo cargar el equipo. Intenta de nuevo más tarde.");
+    }
+};
+
+cargarEquipo();
+
 

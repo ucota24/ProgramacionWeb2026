@@ -58,7 +58,7 @@ const cargarBarberos = async () => {
     mostrarEstado("Cargando barberos...");
 
     try {
-        const respuesta = await fetch("../data/barberos.json");
+        const respuesta = await fetch("../api/barberos.php");
         if (!respuesta.ok) throw new Error("No se pudo leer el archivo");
         const barberos = await respuesta.json();
 
@@ -72,7 +72,7 @@ const cargarBarberos = async () => {
         renderResumen(guardado);
 
         lista.addEventListener("change", (e) => {
-            const elegido = barberos.find((b) => b.id === e.target.value);
+            const elegido = barberos.find((b) => String(b.id) === e.target.value);
             renderResumen(elegido);
             localStorage.setItem("barbero", JSON.stringify(elegido));
         });
