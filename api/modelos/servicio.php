@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * Obtiene todos los servicios registrados y convierte sus precios a números flotantes.
+ */
 function servicioTodos(PDO $pdo): array
 {
     $stmt = $pdo->prepare(
@@ -13,6 +16,9 @@ function servicioTodos(PDO $pdo): array
     return $servicios;
 }
 
+/**
+ * Busca un servicio mediante su identificador.
+ */
 function servicioPorId(PDO $pdo, int $id): ?array
 {
     $stmt = $pdo->prepare(
@@ -28,6 +34,9 @@ function servicioPorId(PDO $pdo, int $id): ?array
     return $servicio;
 }
 
+/**
+ * Inserta un nuevo servicio en la base de datos.
+ */
 function servicioCrear(PDO $pdo, string $nombre, string $duracion, float $precio, ?string $imagen, int $destacado): int
 {
     $stmt = $pdo->prepare(
@@ -44,6 +53,9 @@ function servicioCrear(PDO $pdo, string $nombre, string $duracion, float $precio
     return (int) $pdo->lastInsertId();
 }
 
+/**
+ * Actualiza los datos de un servicio existente.
+ */
 function servicioActualizar(PDO $pdo, int $id, string $nombre, string $duracion, float $precio, ?string $imagen, int $destacado): void
 {
     $stmt = $pdo->prepare(
@@ -62,6 +74,9 @@ function servicioActualizar(PDO $pdo, int $id, string $nombre, string $duracion,
     ]);
 }
 
+/**
+ * Elimina un servicio mediante su identificador.
+ */
 function servicioEliminar(PDO $pdo, int $id): bool
 {
     $stmt = $pdo->prepare('DELETE FROM servicios WHERE id = :id');

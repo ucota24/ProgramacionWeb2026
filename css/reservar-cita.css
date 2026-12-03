@@ -1,3 +1,4 @@
+/* Define el fondo, el color base y el comportamiento general del cuerpo y de la página principal. */
 body {
     display: block;
     background: var(--fondo);
@@ -12,6 +13,7 @@ main {
     padding: var(--espaciado-c) var(--espaciado-s) var(--espaciado-g);
 }
 
+/* Estilos del título y distribución móvil de la lista de reserva. */
 .reservar__titulo {
     grid-area: titulo;
     margin: 0;
@@ -35,6 +37,7 @@ main {
     position: relative;
 }
 
+/* Presenta el campo de búsqueda y el tema visual usado por el modo con buscador. */
 .reservar__buscador {
     font-size: 1rem;
     border: 1px solid var(--borde);
@@ -56,6 +59,7 @@ main {
     grid-template-areas: "titulo" "buscador" "lista" "lateral";
 }
 
+/* Define la opción seleccionable de servicio y sus estados de interacción. */
 .servicio__radio {
     position: absolute;
     opacity: 0;
@@ -116,6 +120,7 @@ main {
     text-decoration: underline;
 }
 
+/* Contenedor lateral que agrupa la información de barbería, el resumen y el botón. */
 .panel__lateral {
     grid-area: lateral;
     display: flex;
@@ -126,6 +131,7 @@ main {
     justify-self: center;
 }
 
+/* Presenta el logotipo, nombre, reseñas y dirección de la barbería. */
 .barberia {
     display: flex;
     flex-direction: column;
@@ -180,6 +186,7 @@ main {
     margin-right: 6px;
 }
 
+/* Agrupa visualmente el resumen de la reserva y sus elementos de detalle. */
 .resumen {
     padding: var(--espaciado-c);
     background-color: var(--panel);
@@ -225,6 +232,7 @@ main {
     vertical-align: middle;
 }
 
+/* Estilo del botón lateral para avanzar en el proceso de reserva. */
 .lateral__continuar {
     align-self: center;
     padding: 10px 48px;
@@ -245,6 +253,7 @@ main {
     }
 }
 
+/* Ubica la flecha de regreso y adapta la distribución de los barberos. */
 .reservar__flecha--regresar {
     grid-area: titulo;
     justify-self: start;
@@ -265,6 +274,7 @@ main {
     max-width: 160px;
 }
 
+/* Define la opción seleccionable de barbero y sus estados visuales. */
 .barbero__radio {
     position: absolute;
     opacity: 0;
@@ -316,10 +326,12 @@ main {
     color: var(--texto-suave);
 }
 
+/* Estilo de los mensajes de estado mientras se cargan o procesan opciones. */
 .reservar__estado {
     color: var(--texto-suave);
 }
 
+/* Estilos del contenedor utilizado para crear o agregar una opción nueva. */
 .nuevo {
     max-width: 400px;
     margin: 0 auto;
@@ -359,6 +371,7 @@ main {
     color: rgb(200, 50, 50);
 }
 
+/* Organización visual de los días y horarios disponibles para la cita. */
 .horario {
     grid-area: lista;
 }
@@ -387,6 +400,7 @@ main {
     position: relative;
 }
 
+/* Define los estados seleccionado, enfocado y deshabilitado de los horarios. */
 .horario__radio {
     position: absolute;
     opacity: 0;
@@ -428,6 +442,7 @@ main {
     font-size: 1.1rem;
 }
 
+/* Distribuye el contenido en dos columnas al alcanzar el tamaño de escritorio. */
 @media (min-width: 1024px) {
     main {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

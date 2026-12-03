@@ -1,9 +1,19 @@
 <?php
 
+/**
+ * Controlador encargado de atender las operaciones HTTP relacionadas con
+ * los barberos y delegar las consultas al modelo correspondiente.
+ */
+
 require_once __DIR__ . '/../helpers.php';
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../modelos/barbero.php';
 
+/**
+ * Gestiona las solicitudes para consultar, crear, actualizar o eliminar barberos.
+ *
+ * Los métodos POST, PUT y DELETE requieren una sesión con permisos de administrador.
+ */
 function manejarBarberos(): void
 {
     try {

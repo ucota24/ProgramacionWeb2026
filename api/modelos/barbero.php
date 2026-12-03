@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * Obtiene todos los barberos registrados.
+ */
 function barberoTodos(PDO $pdo): array
 {
     $stmt = $pdo->prepare('SELECT id, nombre, especialidad, foto FROM barberos');
@@ -7,6 +10,9 @@ function barberoTodos(PDO $pdo): array
     return $stmt->fetchAll();
 }
 
+/**
+ * Busca un barbero mediante su identificador.
+ */
 function barberoPorId(PDO $pdo, int $id): ?array
 {
     $stmt = $pdo->prepare(
@@ -17,6 +23,9 @@ function barberoPorId(PDO $pdo, int $id): ?array
     return $barbero ?: null;
 }
 
+/**
+ * Inserta un nuevo barbero en la base de datos.
+ */
 function barberoCrear(PDO $pdo, string $nombre, string $especialidad, string $foto): int
 {
     $stmt = $pdo->prepare(
@@ -31,6 +40,9 @@ function barberoCrear(PDO $pdo, string $nombre, string $especialidad, string $fo
     return (int) $pdo->lastInsertId();
 }
 
+/**
+ * Actualiza los datos de un barbero existente.
+ */
 function barberoActualizar(PDO $pdo, int $id, string $nombre, string $especialidad, string $foto): void
 {
     $stmt = $pdo->prepare(
@@ -46,6 +58,9 @@ function barberoActualizar(PDO $pdo, int $id, string $nombre, string $especialid
     ]);
 }
 
+/**
+ * Elimina un barbero mediante su identificador.
+ */
 function barberoEliminar(PDO $pdo, int $id): bool
 {
     $stmt = $pdo->prepare('DELETE FROM barberos WHERE id = :id');

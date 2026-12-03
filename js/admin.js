@@ -11,6 +11,9 @@ const plantilla = document.querySelector("#tpl-fila");
 
 let servicios = [];
 
+/**
+ * Servicios obtenidos desde la API.
+ */
 const mostrarEstado = (mensaje) => {
     const fila = document.createElement("tr");
     const celda = document.createElement("td");
@@ -20,6 +23,9 @@ const mostrarEstado = (mensaje) => {
     tabla.replaceChildren(fila);
 };
 
+/**
+ * Construye las filas de la tabla con los servicios almacenados.
+ */
 const renderTabla = () => {
     tabla.replaceChildren();
     servicios.forEach((s) => {
@@ -33,6 +39,9 @@ const renderTabla = () => {
     });
 };
 
+/**
+ * Solicita los servicios desde la API y actualiza la tabla.
+ */
 const cargarServicios = async () => {
     mostrarEstado("Cargando servicios...");
 
@@ -46,6 +55,9 @@ const cargarServicios = async () => {
     }
 };
 
+/**
+ * Carga los datos de un servicio en el formulario para habilitar su edición.
+ */
 const entrarEdicion = (s) => {
     form.elements.id.value = s.id;
     form.elements.nombre.value = s.nombre;
@@ -58,6 +70,9 @@ const entrarEdicion = (s) => {
     form.elements.nombre.focus();
 };
 
+/**
+ * Restablece el formulario y sale del modo de edición.
+ */
 const salirEdicion = () => {
     form.reset();
     form.elements.id.value = "";
@@ -66,6 +81,12 @@ const salirEdicion = () => {
     errorForm.textContent = "";
 };
 
+/**
+ * Envía los datos del formulario para agregar o actualizar un servicio.
+ *
+ * Convierte el precio a número y obtiene el estado del campo destacado antes
+ * de enviar los datos en formato JSON.
+ */
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     errorForm.textContent = "";
@@ -98,8 +119,14 @@ form.addEventListener("submit", async (e) => {
     }
 });
 
+/**
+ * Restablece el formulario y cancela el modo de edición.
+ */
 botonCancelar.addEventListener("click", salirEdicion);
 
+/**
+ * Gestiona las acciones de editar o eliminar asociadas a una fila.
+ */
 tabla.addEventListener("click", async (e) => {
     const boton = e.target.closest("button");
     if (!boton) return;
@@ -136,6 +163,9 @@ tabla.addEventListener("click", async (e) => {
     }
 });
 
+/**
+ * Verifica si existe una sesión activa antes de mostrar el panel administrativo.
+ */
 const verificarSesion = async () => {
     try {
         const respuesta = await fetch("../api/sesion.php");
@@ -147,6 +177,9 @@ const verificarSesion = async () => {
     }
 };
 
+/**
+ * Solicita el cierre de sesión y redirige a la página de inicio de sesión.
+ */
 botonSalir.addEventListener("click", async () => {
     await fetch("../api/logout.php", { method: "POST" });
     window.location.href = "login.html";

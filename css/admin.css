@@ -1,3 +1,4 @@
+/* Contenedor general y encabezado del panel administrativo. */
 .admin {
     padding: var(--espaciado-c) var(--espaciado-s);
 }
@@ -14,10 +15,12 @@
     font-size: 1.5rem;
 }
 
+/* Oculta los elementos de la interfaz cuando tienen el atributo hidden. */
 .admin [hidden] {
     display: none;
 }
 
+/* Estilos de las secciones, subtítulos y formularios administrativos. */
 .admin__seccion {
     margin-top: var(--espaciado-m);
 }
@@ -63,6 +66,7 @@
     gap: 8px;
 }
 
+/* Contenedor desplazable y formato visual de la tabla administrativa. */
 .admin__tabla-contenedor {
     overflow-x: auto;
 }

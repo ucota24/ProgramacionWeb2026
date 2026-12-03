@@ -6,6 +6,9 @@ const resumenLista = document.querySelector("#resumen-lista");
 
 let servicios = [];
 
+/**
+ * Sustituye el listado por un elemento que presenta un mensaje de estado.
+ */
 const mostrarEstado = (mensaje) => {
     const item = document.createElement("li");
     item.className = "reservar__estado";
@@ -13,6 +16,9 @@ const mostrarEstado = (mensaje) => {
     lista.replaceChildren(item);
 };
 
+/**
+ * Crea y agrega los elementos visuales correspondientes a cada servicio.
+ */
 const renderServicios = (servicios) => {
     servicios.forEach((s) => {
         const clon = plantilla.content.cloneNode(true);
@@ -29,6 +35,9 @@ const renderServicios = (servicios) => {
     });
 };
 
+/**
+ * Reemplaza el resumen por la información del servicio recibido.
+ */
 const renderResumen = (s) => {
     const item = document.createElement("li");
     item.className = "resumen__item";
@@ -45,6 +54,12 @@ const renderResumen = (s) => {
     resumenLista.replaceChildren(item);
 };
 
+/**
+ * Solicita los servicios disponibles y configura la interfaz con la respuesta.
+ *
+ * También restaura la selección guardada en el almacenamiento local y muestra
+ * el servicio correspondiente en el resumen.
+ */
 const cargarServicios = async () => {
     mostrarEstado("Cargando servicios...");
 
@@ -74,6 +89,12 @@ lista.addEventListener("change", (evento) => {
 
 const botonContinuar = document.querySelector(".lateral__continuar");
 
+/**
+ * Valida que exista un servicio seleccionado antes de continuar.
+ *
+ * Muestra una alerta cuando no hay una opción seleccionada. Si existe,
+ * redirige a la página de selección de barbero.
+ */
 botonContinuar.addEventListener("click", () => {
     if (!lista.querySelector(".servicio__radio:checked")) {
         Swal.fire({

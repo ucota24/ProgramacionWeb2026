@@ -8,12 +8,18 @@ function responder($datos, $codigo = 200)
     exit;
 }
 
+/**
+ * Lee el cuerpo de la solicitud y lo convierte en un arreglo.
+ */
 function leerJson(): array
 {
     $datos = json_decode(file_get_contents('php://input'), true);
     return is_array($datos) ? $datos : [];
 }
 
+/**
+ * Valida los datos de un servicio y devuelve sus valores normalizados.
+ */
 function validarServicio(array $datos): array
 {
     $nombre   = trim($datos['nombre'] ?? '');
@@ -42,6 +48,9 @@ function validarServicio(array $datos): array
     return [$nombre, $duracion, (float) $precio, $imagen === '' ? null : $imagen, $destacado];
 }
 
+/**
+ * Inicia una sesión si todavía no existe una activa.
+ */
 function iniciarSesion(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
@@ -49,6 +58,9 @@ function iniciarSesion(): void
     }
 }
 
+/**
+ * Comprueba que exista una sesión iniciada con el rol de administrador.
+ */
 function requerirAdmin(): void
 {
     iniciarSesion();
@@ -61,6 +73,9 @@ function requerirAdmin(): void
     }
 }
 
+/**
+ * Valida los datos de un barbero y devuelve sus valores normalizados.
+ */
 function validarBarbero(array $datos): array
 {
     $nombre       = trim($datos['nombre'] ?? '');

@@ -1,9 +1,19 @@
 <?php
 
+/**
+ * Controlador encargado de atender las operaciones HTTP relacionadas con
+ * los servicios y delegar las consultas al modelo correspondiente.
+ */
+
 require_once __DIR__ . '/../helpers.php';
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../modelos/servicio.php';
 
+/**
+ * Gestiona las solicitudes para consultar, crear, actualizar o eliminar servicios.
+ *
+ * Los métodos POST, PUT y DELETE requieren una sesión con permisos de administrador.
+ */
 function manejarServicios(): void
 {
     try {

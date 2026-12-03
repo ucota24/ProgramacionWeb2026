@@ -1,6 +1,16 @@
+/**
+ * Administra el envío del formulario de inicio de sesión y la respuesta
+ * recibida desde la API.
+ */
+
 const form = document.querySelector("#form-login");
 const error = document.querySelector("#login-error");
 
+/**
+ * Valida los datos básicos y solicita el inicio de sesión al servidor.
+ *
+ * Si las credenciales son aceptadas, redirige a la página administrativa.
+ */
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     error.textContent = "";

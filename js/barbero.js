@@ -5,6 +5,10 @@ const plantilla = document.querySelector("#tpl-barbero");
 const resumenLista = document.querySelector("#resumen-lista");
 const servicio = JSON.parse(localStorage.getItem("servicio"));
 
+
+/**
+ * Reemplaza el listado de barberos por un elemento que muestra un mensaje de estado.
+ */
 const mostrarEstado = (mensaje) => {
     const item = document.createElement("li");
     item.className = "reservar__estado";
@@ -12,6 +16,9 @@ const mostrarEstado = (mensaje) => {
     lista.replaceChildren(item);
 };
 
+/**
+ * Genera y agrega a la lista un elemento por cada barbero recibido.
+ */
 const renderBarberos = (barberos) => {
     barberos.forEach((b) => {
         const clon = plantilla.content.cloneNode(true);
@@ -31,6 +38,9 @@ const renderBarberos = (barberos) => {
     });
 };
 
+/**
+ * Crea un elemento del resumen con un nombre y su detalle.
+ */
 const crearItem = (nombre, detalle) => {
     const item = document.createElement("li");
     item.className = "resumen__item";
@@ -47,6 +57,9 @@ const crearItem = (nombre, detalle) => {
     return item;
 };
 
+/**
+ * Actualiza el resumen con el servicio guardado y el barbero seleccionado.
+ */
 const renderResumen = (b) => {
     const items = [];
     if (servicio) items.push(crearItem(servicio.nombre, `${servicio.duracion} | $${servicio.precio} MXN`));
@@ -54,6 +67,12 @@ const renderResumen = (b) => {
     resumenLista.replaceChildren(...items);
 };
 
+/**
+ * Solicita los barberos desde la API y configura su representación e interacción.
+ *
+ * Si existe un barbero previamente guardado, restaura su selección y actualiza
+ * el resumen. También guarda una nueva selección cuando cambia la opción elegida.
+ */
 const cargarBarberos = async () => {
     mostrarEstado("Cargando barberos...");
 
@@ -83,6 +102,12 @@ const cargarBarberos = async () => {
 
 const botonContinuar = document.querySelector(".lateral__continuar");
 
+/**
+ * Valida la selección antes de abrir la página de selección de horario.
+ *
+ * Si no hay un barbero seleccionado, muestra una alerta, sino
+ * cambia la ubicación del documento a la página siguiente.
+ */
 botonContinuar.addEventListener("click", () => {
     if (!lista.querySelector(".barbero__radio:checked")) {
         Swal.fire({

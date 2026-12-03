@@ -1,4 +1,4 @@
-
+/* Fondo con imagen oscurecida y texto blanco aplicado al cuerpo de la página. */
 body {
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
@@ -9,6 +9,7 @@ body {
     color: var(--color-blanco);
 }
 
+/* Distribuye el contenido principal en una columna y centra la estructura del registro. */
 main {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -19,6 +20,7 @@ main {
     text-align: center;
 }
 
+/* Ubica la flecha y los títulos dentro de las áreas principales del registro. */
 .reservar__flecha--regresar {
     grid-area: titulo;
     justify-self: start;
@@ -39,7 +41,7 @@ main {
     max-width: 260px;
     margin: 0 auto;
 }
-
+/* Define el ancho, alineación y espaciado del formulario de registro. */
 .registro {
     grid-area: formulario;
     text-align: left;
@@ -72,6 +74,7 @@ main {
     }
 }
 
+/* Presenta el botón de envío con fondo, animación y estados interactivos. */
 .registro__boton {
     font-size: 1rem;
     font-weight: 700;
@@ -93,6 +96,7 @@ main {
     }
 }
 
+/* Muestra los mensajes de error debajo de cada campo en rojo claro. */
 .registro__error {
     font-size: 0.85rem;
     color: rgb(255, 130, 130);

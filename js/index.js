@@ -7,6 +7,9 @@ btnMenu.addEventListener("click", () => {
 
 const seccionServicios = document.querySelector("#servicios");
 
+/**
+ * Solicita el servicio seleccionado y lo guarda antes de abrir su enlace.
+ */
 seccionServicios.addEventListener("click", async (e) => {
     const enlace = e.target.closest(".card__enlace");
     if (!enlace) return;
@@ -28,6 +31,9 @@ seccionServicios.addEventListener("click", async (e) => {
 
 const listaEquipo = document.querySelector(".equipo__lista");
 
+/**
+ * Guarda en el almacenamiento local los datos básicos del barbero seleccionado.
+ */
 listaEquipo.addEventListener("click", (e) => {
     const enlace = e.target.closest(".equipo__enlace");
     if (!enlace) return;
@@ -41,12 +47,18 @@ listaEquipo.addEventListener("click", (e) => {
 
 const plantillaEquipo = document.querySelector("#tpl-equipo");
 
+/**
+ * Sustituye el contenido de la lista por un elemento que muestra un mensaje de estado.
+ */
 const mostrarEstadoEquipo = (mensaje) => {
     const item = document.createElement("li");
     item.textContent = mensaje;
     listaEquipo.replaceChildren(item);
 };
 
+/**
+ * Solicita los barberos desde la API y genera sus elementos en la sección del equipo.
+ */
 const cargarEquipo = async () => {
     mostrarEstadoEquipo("Cargando equipo...");
 
@@ -73,6 +85,9 @@ const cargarEquipo = async () => {
 
 const plantillaCard = document.querySelector("#tpl-card");
 
+/**
+ * Carga los servicios desde la API y muestra únicamente los marcados como destacados.
+ */
 const cargarDestacados = async () => {
     const estado = document.createElement("p");
     estado.textContent = "Cargando servicios...";

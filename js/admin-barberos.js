@@ -9,6 +9,9 @@ const plantilla = document.querySelector("#tpl-fila-barbero");
 
 let barberos = [];
 
+/**
+ * Sustituye el contenido de la tabla por una fila que muestra un mensaje de estado.
+ */
 const mostrarEstado = (mensaje) => {
     const fila = document.createElement("tr");
     const celda = document.createElement("td");
@@ -18,6 +21,9 @@ const mostrarEstado = (mensaje) => {
     tabla.replaceChildren(fila);
 };
 
+/**
+ * Construye las filas de la tabla a partir de los barberos almacenados.
+ */
 const renderTabla = () => {
     tabla.replaceChildren();
     barberos.forEach((b) => {
@@ -30,6 +36,9 @@ const renderTabla = () => {
     });
 };
 
+/**
+ * Solicita los barberos desde la API y actualiza la tabla.
+ */
 const cargarBarberos = async () => {
     mostrarEstado("Cargando barberos...");
 
@@ -43,6 +52,9 @@ const cargarBarberos = async () => {
     }
 };
 
+/**
+ * Carga los datos de un barbero en el formulario para editarlo.
+ */
 const entrarEdicion = (b) => {
     form.elements.id.value = b.id;
     form.elements.nombre.value = b.nombre;
@@ -53,6 +65,9 @@ const entrarEdicion = (b) => {
     form.elements.nombre.focus();
 };
 
+/**
+ * Restablece el formulario y sale del modo de edición.
+ */
 const salirEdicion = () => {
     form.reset();
     form.elements.id.value = "";
@@ -61,6 +76,9 @@ const salirEdicion = () => {
     errorForm.textContent = "";
 };
 
+/**
+ * Envía el formulario para agregar o actualizar un barbero.
+ */
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     errorForm.textContent = "";
@@ -93,6 +111,9 @@ form.addEventListener("submit", async (e) => {
 
 botonCancelar.addEventListener("click", salirEdicion);
 
+/**
+ * Gestiona las acciones de editar o eliminar de cada fila de la tabla.
+ */
 tabla.addEventListener("click", async (e) => {
     const boton = e.target.closest("button");
     if (!boton) return;
