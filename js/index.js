@@ -71,6 +71,36 @@ const cargarEquipo = async () => {
     }
 };
 
+const plantillaCard = document.querySelector("#tpl-card");
+
+const cargarDestacados = async () => {
+    const estado = document.createElement("p");
+    estado.textContent = "Cargando servicios...";
+    seccionServicios.append(estado);
+
+    try {
+        const respuesta = await fetch("api/servicios.php");
+        if (!respuesta.ok) throw new Error("No se pudo leer la API");
+        const servicios = await respuesta.json();
+
+        estado.remove();
+        servicios
+            .filter((s) => Number(s.destacado) === 1)
+            .forEach((s) => {
+                const clon = plantillaCard.content.cloneNode(true);
+                clon.querySelector(".card__enlace").dataset.id = s.id;
+                const imagen = clon.querySelector(".card__imagen");
+                imagen.src = `assets/img/${s.imagen}`;
+                imagen.alt = s.nombre;
+                clon.querySelector(".card__titulo").textContent = s.nombre;
+                seccionServicios.append(clon);
+            });
+    } catch (error) {
+        estado.textContent = "No se pudieron cargar los servicios. Intenta de nuevo más tarde.";
+    }
+};
+
 cargarEquipo();
+cargarDestacados();
 
 

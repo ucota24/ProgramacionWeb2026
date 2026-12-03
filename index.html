@@ -70,27 +70,6 @@
 
         <section id="servicios">
             <h2 class="servicios__titulo">Servicios Destacados</h2>
-
-            <article class="card">
-                <a class="card__enlace" href="pages/reservar-cita.html" data-id="1">
-                    <img class="card__imagen" src="assets/img/corte-clasico.jpg" alt="Corte Clasico" loading="lazy">
-                    <h3 class ="card__titulo">Corte Clasico</h3>
-                </a>
-            </article>
-            
-            <article class="card">
-                <a class="card__enlace" href="pages/reservar-cita.html" data-id="2">
-                    <img class="card__imagen" src="assets/img/perfilado-barba.jpg" alt="Arreglo de barba" loading="lazy">
-                    <h3 class ="card__titulo">Arreglo de barba</h3>
-                </a>
-            </article>
-
-            <article class="card">
-                <a class="card__enlace" href="pages/reservar-cita.html" data-id="5">
-                    <img class="card__imagen" src="assets/img/mascara-negra.jpg" alt="Mascara negra" loading="lazy">
-                    <h3 class ="card__titulo">Mascara negra</h3>
-                </a>
-            </article>
         </section>
 
         <section id="local" class="local">
@@ -162,6 +141,16 @@
         <p class="pie__texto">Version 1.0</p>
     </footer>
 
+
+    <template id="tpl-card">
+        <article class="card">
+            <a class="card__enlace" href="pages/reservar-cita.html">
+                <img class="card__imagen" src="" alt="">
+                <h3 class="card__titulo"></h3>
+            </a>
+        </article>
+    </template>
+    
     <template id="tpl-equipo">
         <li class="equipo__item">
             <a class="equipo__enlace" href="pages/reservar-cita.html">
