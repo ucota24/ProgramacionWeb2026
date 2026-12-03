@@ -42,6 +42,18 @@
                     <input class="admin__entrada" type="number" id="servicio-precio" name="precio">
                 </div>
 
+                <div class="admin__campo">
+                    <label for="servicio-imagen">Imagen (nombre del archivo)</label>
+                    <input class="admin__entrada" type="text" id="servicio-imagen" name="imagen" placeholder="corte-clasico.webp">
+                </div>
+
+                <div class="admin__campo">
+                    <label>
+                        <input type="checkbox" id="servicio-destacado" name="destacado">
+                        Mostrar como destacado en el inicio
+                    </label>
+                </div>
+
                 <span class="admin__error" id="servicio-error"></span>
 
                 <div class="admin__acciones">
@@ -61,6 +73,7 @@
                             <th>Nombre</th>
                             <th>Duración</th>
                             <th>Precio</th>
+                            <th>Destacado</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -124,6 +137,7 @@
             <td class="fila__nombre"></td>
             <td class="fila__duracion"></td>
             <td class="fila__precio"></td>
+            <td class="fila__destacado"></td>
             <td>
                 <button class="boton" type="button" data-accion="editar">Editar</button>
                 <button class="boton" type="button" data-accion="eliminar">Eliminar</button>

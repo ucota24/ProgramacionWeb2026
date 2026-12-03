@@ -12,7 +12,9 @@ CREATE TABLE servicios (
   id       INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   nombre   VARCHAR(100) NOT NULL,
   duracion VARCHAR(30)  NOT NULL,
-  precio   DECIMAL(8,2) NOT NULL
+  precio   DECIMAL(8,2) NOT NULL,
+  imagen  VARCHAR(100) NULL,
+  destacado BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE barberos (
@@ -50,4 +52,9 @@ INSERT INTO servicios (nombre, duracion, precio) VALUES
 );
 
 INSERT INTO usuarios (nombre, email, password, rol)
-VALUES ('Administrador', 'admin@barberia.com', '$2y$12$dHthvEGTobVMDmCCIQeS5efM8L9J9YC3BhHgKKI5lrGh3uZjfnhgq', 'admin');
+VALUES ('Administrador', 'admin@barberia.com', '$2y$12$dHthvEGTobVMDmCCIQeS5efM8L9J9YC3BhHgKKI5lrGh3uZjfnhgq', 'admin'
+);
+
+UPDATE servicios SET imagen = 'corte-clasico.jpg', destacado = 1 WHERE id = 1;
+UPDATE servicios SET imagen = 'perfilado-barba.jpg', destacado = 1 WHERE id = 2;
+UPDATE servicios SET imagen = 'exfolacion-facial.jpg', destacado = 1 WHERE id = 5;

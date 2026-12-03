@@ -14,7 +14,7 @@ let servicios = [];
 const mostrarEstado = (mensaje) => {
     const fila = document.createElement("tr");
     const celda = document.createElement("td");
-    celda.colSpan = 4;
+    celda.colSpan = 5;
     celda.textContent = mensaje;
     fila.append(celda);
     tabla.replaceChildren(fila);
@@ -28,6 +28,7 @@ const renderTabla = () => {
         clon.querySelector(".fila__nombre").textContent = s.nombre;
         clon.querySelector(".fila__duracion").textContent = s.duracion;
         clon.querySelector(".fila__precio").textContent = `$${s.precio} MXN`;
+        clon.querySelector(".fila__destacado").textContent = s.destacado === 1 ? "Sí" : "No";
         tabla.append(clon);
     });
 };
@@ -50,6 +51,8 @@ const entrarEdicion = (s) => {
     form.elements.nombre.value = s.nombre;
     form.elements.duracion.value = s.duracion;
     form.elements.precio.value = s.precio;
+    form.elements.imagen.value = s.imagen ?? "";
+    form.elements.destacado.checked = s.destacado === 1;
     formTitulo.textContent = "Editar servicio";
     botonCancelar.hidden = false;
     form.elements.nombre.focus();
@@ -68,6 +71,7 @@ form.addEventListener("submit", async (e) => {
     errorForm.textContent = "";
 
     const datos = Object.fromEntries(new FormData(form));
+    datos.destacado = form.elements.destacado.checked;
     const editando = datos.id !== "";
     datos.precio = Number(datos.precio);
 

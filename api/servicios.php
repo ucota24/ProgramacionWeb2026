@@ -8,12 +8,12 @@ try {
 
     switch ($_SERVER['REQUEST_METHOD']) {
         case 'GET':
-            if (isset($_GET['id'])) {
+            if ($id !== null) {
                 $stmt = $pdo->prepare(
-                    'SELECT id, nombre, duracion, precio
+                    'SELECT id, nombre, duracion, precio, imagen, destacado
                      FROM servicios WHERE id = :id'
                 );
-                $stmt->execute(['id' => (int) $_GET['id']]);
+                $stmt->execute(['id' => $id]);
                 $servicio = $stmt->fetch();
                 if (!$servicio) {
                     responder(['error' => 'Servicio no encontrado'], 404);
@@ -22,7 +22,8 @@ try {
                 responder($servicio);
             }
 
-            $stmt = $pdo->prepare('SELECT id, nombre, duracion, precio FROM servicios');
+            $stmt = $pdo->prepare('SELECT id, nombre, duracion, precio, imagen, destacado FROM servicios');
+
             $stmt->execute();
             $servicios = $stmt->fetchAll();
             foreach ($servicios as $i => $s) {
@@ -33,14 +34,19 @@ try {
             
             case 'POST':
                 requerirAdmin();
-                [$nombre, $duracion, $precio] = validarServicio(leerJson());
-                $stmt = $pdo->prepare('INSERT INTO servicios (nombre, duracion, precio) 
-                VALUES (:nombre, :duracion, :precio)');
+                [$nombre, $duracion, $precio, $imagen, $destacado] = validarServicio(leerJson());
+                $stmt = $pdo->prepare('INSERT INTO servicios (nombre, duracion, precio, imagen, destacado) 
+                VALUES (:nombre, :duracion, :precio, :imagen, :destacado)');
                 
-                $stmt->execute(['nombre' => $nombre,'duracion' => $duracion,'precio'   => $precio,]);
-                
-                responder(['id'=> (int) $pdo->lastInsertId(),'nombre'   => $nombre,'duracion' => $duracion,
-                'precio'   => $precio,], 201);
+                $stmt->execute([
+                    'nombre' => $nombre,'duracion' => $duracion,'precio' => $precio,
+                    'imagen' => $imagen,'destacado' => $destacado
+                    ]);
+
+                responder([
+                    'id'=> (int) $pdo->lastInsertId(),'nombre' => $nombre,'duracion' => $duracion,
+                    'precio' => $precio,'imagen' => $imagen,'destacado' => $destacado
+                    ], 201);
                 
                 break;
 
@@ -50,7 +56,7 @@ try {
                     responder(['error' => 'Falta el id'], 400);
                     }
                     
-                    [$nombre, $duracion, $precio] = validarServicio(leerJson());
+                    [$nombre, $duracion, $precio, $imagen, $destacado] = validarServicio(leerJson());
                     
                     $existe = $pdo->prepare('SELECT id FROM servicios WHERE id = :id');
                     $existe->execute(['id' => $id]);
@@ -59,15 +65,28 @@ try {
                         responder(['error' => 'No se encontró el servicio'], 404);
                         }
                         
-                        $existe = $pdo->prepare('SELECT id FROM servicios WHERE id = :id');
+                        $existe = $pdo->prepare(
+                            'SELECT id FROM servicios WHERE id = :id'
+                        );
+
                         $existe->execute(['id' => $id]);
+
                         if (!$existe->fetch()) {
                             responder(['error' => 'No se encontró el servicio'], 404);
                             }
                             
-                            $stmt = $pdo->prepare('UPDATE servicios SET nombre = :nombre, duracion = :duracion, precio = :precio WHERE id = :id');
-                            $stmt->execute(['nombre' => $nombre, 'duracion' => $duracion, 'precio' => $precio, 'id' => $id]);
-                             responder(['id' => $id, 'nombre' => $nombre, 'duracion' => $duracion, 'precio' => $precio]);
+                            $stmt = $pdo->prepare(
+                                'UPDATE servicios 
+                                SET nombre = :nombre, duracion = :duracion, precio = :precio, imagen = :imagen, 
+                                destacado = :destacado WHERE id = :id'
+                            );
+
+                            $stmt->execute([
+                                'nombre' => $nombre, 'duracion' => $duracion, 'precio' => $precio, 'imagen' => 
+                                $imagen, 'destacado' => $destacado, 'id' => $id
+                            ]);
+                             responder(['id' => $id, 'nombre' => $nombre, 'duracion' => $duracion, 'precio' => $precio, 
+                             'imagen' => $imagen, 'destacado' => $destacado]);
                              break;
 
             case 'DELETE':
@@ -85,10 +104,12 @@ try {
                         
                         http_response_code(204);
                         exit;
+                        
                         default:
                         responder(['error' => 'Método no permitido'], 405);
-                        }
-        }catch (PDOException $e) {
-            error_log($e->getMessage());
-            responder(['error' => 'Error interno del servidor'], 500);
+    }
+    
+}catch (PDOException $e) {
+    error_log($e->getMessage());
+    responder(['error' => 'Error interno del servidor'], 500);
 }

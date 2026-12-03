@@ -19,6 +19,8 @@ function validarServicio(array $datos): array
     $nombre   = trim($datos['nombre'] ?? '');
     $duracion = trim($datos['duracion'] ?? '');
     $precio   = $datos['precio'] ?? null;
+    $imagen    = trim($datos['imagen'] ?? '');
+    $destacado = !empty($datos['destacado']) ? 1 : 0;
 
     if (mb_strlen($nombre) < 3) {
         responder(['error' => 'El nombre debe tener al menos 3 caracteres'], 422);
@@ -30,7 +32,14 @@ function validarServicio(array $datos): array
         responder(['error' => 'El precio debe ser un número positivo'], 422);
     }
 
-    return [$nombre, $duracion, (float) $precio];
+    if ($imagen !== '' && !preg_match('/^[\w-]+\.(jpg|jpeg|png|webp)$/i', $imagen)) {
+        responder(['error' => 'La imagen debe ser el nombre de un archivo, por ejemplo corte.webp'], 422);
+    }
+    if ($destacado === 1 && $imagen === '') {
+        responder(['error' => 'Un servicio destacado necesita una imagen'], 422);
+    }
+
+    return [$nombre, $duracion, (float) $precio, $imagen === '' ? null : $imagen, $destacado];
 }
 
 function iniciarSesion(): void
