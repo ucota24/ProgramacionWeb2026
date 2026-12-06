@@ -23,3 +23,30 @@ POST http://localhost:8000/api/registro.php
 Content-Type: application/json
 
 { "nombre": "Cliente Prueba", "email": "cliente@correo.com", "password": "cl3" }
+
+### Login como admin
+POST http://localhost:8000/api/login.php
+Content-Type: application/json
+
+{ "email": "admin@barberia.com", "password": "jaimicoporlaventanatoysmarkitos4k" }
+
+### Historial
+GET http://localhost:8000/api/historial.php
+
+### Clientes
+GET http://localhost:8000/api/clientes.php
+
+### Cerrar sesión
+POST http://localhost:8000/api/logout.php
+
+### Login como cliente
+POST http://localhost:8000/api/login.php
+Content-Type: application/json
+
+{ "email": "cliente@correo.com", "password": "clave12345" }
+
+### Historial
+GET http://localhost:8000/api/historial.php
+
+### Clientes
+GET http://localhost:8000/api/clientes.php

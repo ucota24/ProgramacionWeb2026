@@ -1,18 +1,43 @@
+:root {
+    --ok: rgb(25, 120, 60);
+    --ok-fondo: rgba(25, 120, 60, 0.15);
+    --peligro: rgb(170, 35, 35);
+    --peligro-fondo: rgba(170, 35, 35, 0.15);
+}
+
+body.oscuro {
+    --ok: rgb(120, 225, 155);
+    --ok-fondo: rgba(120, 225, 155, 0.15);
+    --peligro: rgb(255, 135, 135);
+    --peligro-fondo: rgba(255, 135, 135, 0.15);
+}
+
+body {
+    display: block;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
 /* Contenedor general y encabezado del panel administrativo. */
 .admin {
     padding: var(--espaciado-c) var(--espaciado-s);
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .admin__encabezado {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: var(--espaciado-s);
+    margin-bottom: var(--espaciado-c);
 }
 
 .admin__titulo {
     margin: 0;
     font-size: 1.5rem;
+    font-weight: 700;
 }
 
 /* Oculta los elementos de la interfaz cuando tienen el atributo hidden. */
@@ -20,28 +45,59 @@
     display: none;
 }
 
-/* Estilos de las secciones, subtítulos y formularios administrativos. */
-.admin__seccion {
-    margin-top: var(--espaciado-m);
+.pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: var(--espaciado-c);
 }
 
-.admin__subtitulo {
-    margin: 0 0 var(--espaciado-s);
-    font-size: 1.1rem;
+.pestana {
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--texto);
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--tarjeta-hover);
+    }
+
+    &[aria-selected="true"] {
+        background-color: var(--tarjeta-activa);
+        font-weight: 700;
+    }
+
+    &:focus-visible {
+        outline: 3px solid cornflowerblue;
+        outline-offset: 2px;
+    }
 }
 
 .admin__form {
-    max-width: 400px;
-}
-
-.admin__campo {
-    margin-bottom: var(--espaciado-s);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--espaciado-s);
+    align-items: end;
 }
 
 .admin__campo label {
     display: block;
     margin-bottom: 6px;
     font-weight: 500;
+}
+
+.admin__campo--casilla label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    padding: 10px 0;
 }
 
 .admin__entrada {
@@ -55,15 +111,61 @@
     border-radius: 10px;
 }
 
+.admin__entrada::placeholder {
+    color: var(--texto-suave);
+}
+
+.admin__entrada:focus-visible {
+    outline: 3px solid cornflowerblue;
+    outline-offset: 2px;
+}
+
 .admin__error {
-    display: block;
-    margin-bottom: var(--espaciado-s);
-    color: rgb(200, 50, 50);
+    grid-column: 1 / -1;
+    color: var(--peligro);
+}
+
+.admin__error:empty {
+    display: none;
+}
+
+.admin__form .admin__acciones {
+    grid-column: 1 / -1;
 }
 
 .admin__acciones {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
+}
+
+.admin__boton {
+    display: inline-block;
+    padding: 8px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--texto);
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--tarjeta-hover);
+    }
+
+    &:focus-visible {
+        outline: 3px solid cornflowerblue;
+        outline-offset: 2px;
+    }
+}
+
+.admin__boton--peligro {
+    color: var(--peligro);
+    border-color: var(--peligro);
 }
 
 /* Contenedor desplazable y formato visual de la tabla administrativa. */
@@ -83,6 +185,40 @@
     border-bottom: 1px solid var(--borde);
 }
 
-.admin__tabla .boton {
+.admin__tabla th {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin__tabla tbody tr:hover {
+    background-color: var(--tarjeta-hover);
+}
+
+.admin__tabla .admin__boton {
     padding: 6px 16px;
+    margin: 2px 8px 2px 0;
+}
+
+.admin__vacio {
+    color: var(--texto-suave);
+}
+
+/* Etiquetas de acción en el historial. */
+.etiqueta {
+    display: inline-block;
+    padding: 2px 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+}
+
+.etiqueta--creada {
+    color: var(--ok);
+    background-color: var(--ok-fondo);
+}
+
+.etiqueta--cancelada {
+    color: var(--peligro);
+    background-color: var(--peligro-fondo);
 }
