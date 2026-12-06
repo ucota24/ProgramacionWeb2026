@@ -12,8 +12,8 @@ const form = document.querySelector("#form-registro");
 const parametros = new URLSearchParams(window.location.search);
 const volver = parametros.get("volver") ?? "";
 const destino = /^[\w-]+\.html$/.test(volver)
-    ? `login.html?volver=${volver}`
-    : "login.html";
+    ? volver
+    : "../index.html";
 
 /**
  * Asigna al campo de nombre un mensaje de validación según su longitud.
@@ -87,8 +87,8 @@ form.addEventListener("submit", async (e) => {
     await Swal.fire({
         icon: "success",
         title: "¡Gracias por registrarte!",
-        text: "Tu cuenta fue creada. Ahora inicia sesión.",
-        confirmButtonText: "Iniciar sesión",
+        text: "Ahora puede disfrutar de nuestros servicios.",
+        confirmButtonText: "Continuar",
     });
 
     form.reset();

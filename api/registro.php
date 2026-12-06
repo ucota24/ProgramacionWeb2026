@@ -43,8 +43,16 @@ try {
         'rol'      => 'cliente',
     ]);
 
+    $nuevoId = (int) $pdo->lastInsertId();
+
+    iniciarSesion();
+    session_regenerate_id(true);
+    $_SESSION['usuario_id'] = $nuevoId;
+    $_SESSION['rol']        = 'cliente';
+    $_SESSION['nombre']     = $nombre;
+
     responder([
-        'id'     => (int) $pdo->lastInsertId(),
+        'id'     => $nuevoId,
         'nombre' => $nombre,
         'email'  => $email,
     ], 201);
