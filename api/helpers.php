@@ -94,3 +94,16 @@ function validarBarbero(array $datos): array
 
     return [$nombre, $especialidad, $foto];
 }
+
+/**
+ * Comprueba que exista una sesión iniciada y devuelve el id del usuario.
+ */
+function requerirLogin(): int
+{
+    iniciarSesion();
+
+    if (!isset($_SESSION['usuario_id'])) {
+        responder(['error' => 'Debes iniciar sesión'], 401);
+    }
+    return $_SESSION['usuario_id'];
+}

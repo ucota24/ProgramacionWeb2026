@@ -51,6 +51,7 @@ try {
     session_regenerate_id(true);
     $_SESSION['usuario_id'] = (int) $usuario['id'];
     $_SESSION['rol'] = $usuario['rol'];
+    $_SESSION['nombre'] = $usuario['nombre'];
 
     /**
      * Devuelve los datos básicos del usuario autenticado.

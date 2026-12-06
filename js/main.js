@@ -6,6 +6,16 @@ import { limpiarErrores, mostrarErroresNativos } from "./ui.js";
 const form = document.querySelector("#form-registro");
 
 /**
+ * Después de registrarse se envía al inicio de sesión, conservando la página
+ * a la que se debe regresar. Solo se aceptan nombres de archivo .html.
+ */
+const parametros = new URLSearchParams(window.location.search);
+const volver = parametros.get("volver") ?? "";
+const destino = /^[\w-]+\.html$/.test(volver)
+    ? `login.html?volver=${volver}`
+    : "login.html";
+
+/**
  * Asigna al campo de nombre un mensaje de validación según su longitud.
  */
 const validarNombre = (campo) => {
@@ -53,15 +63,44 @@ form.addEventListener("submit", async (e) => {
 
     const datos = Object.fromEntries(new FormData(form));
     
+    try {
+    const respuesta = await fetch("../api/registro.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            nombre: datos.nombre,
+            email: datos.correo,
+            password: datos.contrasena,
+        }),
+    });
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok) {
+        await Swal.fire({
+            icon: "error",
+            title: "No se pudo registrar",
+            text: resultado.error,
+        });
+        return;
+    }
+
     await Swal.fire({
         icon: "success",
         title: "¡Gracias por registrarte!",
-        text: "Recibimos tus datos.",
-        confirmButtonText: "Ir al inicio",
+        text: "Tu cuenta fue creada. Ahora inicia sesión.",
+        confirmButtonText: "Iniciar sesión",
     });
 
     form.reset();
-    window.location.href = "../index.html";
+    window.location.href = destino;
+} catch (error) {
+    Swal.fire({
+        icon: "error",
+        title: "Sin conexión",
+        text: "No se pudo conectar con el servidor. Intenta de nuevo.",
+    });
+
+    }
 });
 
 

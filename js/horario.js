@@ -147,7 +147,7 @@ const botonContinuar = document.querySelector(".lateral__continuar");
  * Comprueba si hay un día y una hora seleccionados antes de mostrar la
  * confirmación de la cita.
  */
-botonContinuar.addEventListener("click", () => {
+botonContinuar.addEventListener("click", async() => {
     const diaElegido = document.querySelector('input[name="dia"]:checked');
     const horaElegida = document.querySelector('input[name="hora"]:checked');
 
@@ -157,11 +157,78 @@ botonContinuar.addEventListener("click", () => {
             title: "Elige día y hora",
             text: "Selecciona un día y una hora para poder continuar.",
         });
-    } else {
+        return;
+    } 
+
+    if (!servicio || !barbero) {
         Swal.fire({
+            icon: "warning",
+            title: "Faltan datos",
+            text: "Elige primero un servicio y un barbero.",
+        });
+        return;
+    }
+
+    try {
+        const sesion = await (await fetch("../api/usuario-actual.php")).json();
+
+        if (!sesion.usuario) {
+            const eleccion = await Swal.fire({
+                icon: "info",
+                title: "Necesitas una cuenta",
+                text: "Para reservar tu cita, inicia sesión o regístrate.",
+                showDenyButton: true,
+                showCancelButton: true,
+                confirmButtonText: "Iniciar sesión",
+                denyButtonText: "Registrarme",
+                cancelButtonText: "Cancelar",
+            });
+
+            if (eleccion.isConfirmed) {
+                window.location.href = "login.html?volver=reservar-horario.html";
+            } else if (eleccion.isDenied) {
+                window.location.href = "formulario-registro.html?volver=reservar-horario.html";
+            }
+            return;
+        }
+
+        const respuesta = await fetch("../api/citas.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                servicio_id: servicio.id,
+                barbero_id: barbero.id,
+                fecha: horario.dia,
+                hora: horario.hora,
+            }),
+        });
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            Swal.fire({
+                icon: "error",
+                title: "No se pudo reservar",
+                text: resultado.error,
+            });
+            return;
+        }
+
+        await Swal.fire({
             icon: "success",
             title: "¡Cita reservada!",
             text: `Te esperamos el ${nombreDia(horario.dia)} a las ${horario.hora}.`,
+            confirmButtonText: "Ir al inicio",
+        });
+
+        localStorage.removeItem("servicio");
+        localStorage.removeItem("barbero");
+        localStorage.removeItem("horario");
+        window.location.href = "../index.html";
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Sin conexión",
+            text: "No se pudo conectar con el servidor. Intenta de nuevo.",
         });
     }
 });

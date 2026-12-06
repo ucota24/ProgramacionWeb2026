@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +8,7 @@
     <link rel="stylesheet" href="../css/box-model.css">
     <link rel="stylesheet" href="../css/formulario-registro.css">
     <script type="module" src="../js/login.js"></script>
+
     <title>Barbas Barberia | Iniciar sesión</title>
 </head>
 
@@ -16,21 +16,26 @@
     <main>
         <h1 class="registro__titulo">Iniciar sesión</h1>
         <a class="reservar__flecha--regresar" href="../index.html" aria-label="Regresar al inicio"></a>
-        <p class="registro__subtitulo">Acceso para administradores.</p>
+        <p class="registro__subtitulo">
+            ¿Aún no tienes cuenta? <a href="formulario-registro.html">Regístrate</a>
+        </p>
 
         <form class="registro" id="form-login" novalidate>
+
             <div class="registro__campo">
                 <label class="registro__etiqueta" for="correo">Correo electrónico</label>
-                <input class="registro__entrada" type="email" id="correo" name="email" autocomplete="email">
+                <input class="registro__entrada" type="email" id="correo" name="correo" required>
+                <span class="registro__error" data-error-para="correo"></span>
             </div>
 
             <div class="registro__campo">
                 <label class="registro__etiqueta" for="contrasena">Contraseña</label>
-                <input class="registro__entrada" type="password" id="contrasena" name="password" autocomplete="current-password">
+                <input class="registro__entrada" type="password" id="contrasena" name="contrasena" required>
+                <span class="registro__error" data-error-para="contrasena"></span>
             </div>
 
-            <span class="registro__error" id="login-error"></span>
-            <button class="boton registro__boton" type="submit">Entrar</button>
+            <button class="registro__boton" type="submit">Entrar</button>
+
         </form>
     </main>
 </body>

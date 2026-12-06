@@ -173,7 +173,7 @@ const verificarSesion = async () => {
         contenido.hidden = false;
         cargarServicios();
     } catch (error) {
-        window.location.href = "login.html";
+        window.location.href = "login-admin.html";
     }
 };
 
@@ -182,7 +182,7 @@ const verificarSesion = async () => {
  */
 botonSalir.addEventListener("click", async () => {
     await fetch("../api/logout.php", { method: "POST" });
-    window.location.href = "login.html";
+    window.location.href = "login-admin.html";
 });
 
 verificarSesion();

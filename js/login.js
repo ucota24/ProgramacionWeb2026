@@ -1,24 +1,28 @@
-/**
- * Administra el envío del formulario de inicio de sesión y la respuesta
- * recibida desde la API.
- */
+import Swal from "../node_modules/sweetalert2/dist/sweetalert2.esm.all.js";
+
+import { esCorreoValido } from "./validators.js";
+import { limpiarErrores, mostrarErroresNativos } from "./ui.js";
 
 const form = document.querySelector("#form-login");
-const error = document.querySelector("#login-error");
 
 /**
- * Valida los datos básicos y solicita el inicio de sesión al servidor.
- *
- * Si las credenciales son aceptadas, redirige a la página administrativa.
+ * Página a la que se regresa después de iniciar sesión.
+ * Solo se aceptan nombres de archivo .html de la misma carpeta.
  */
+const parametros = new URLSearchParams(window.location.search);
+const volver = parametros.get("volver") ?? "";
+const destino = /^[\w-]+\.html$/.test(volver) ? volver : "../index.html";
+
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    error.textContent = "";
+    limpiarErrores(form);
 
-    const datos = Object.fromEntries(new FormData(form));
+    const { correo, contrasena } = form.elements;
+    correo.setCustomValidity(esCorreoValido(correo.value) ? "" : "El correo ingresado no es válido");
+    contrasena.setCustomValidity(contrasena.value ? "" : "Escribe tu contraseña");
 
-    if (!/^\S+@\S+\.\S+$/.test(datos.email) || datos.password === "") {
-        error.textContent = "Escribe un correo válido y tu contraseña";
+    if (!form.checkValidity()) {
+        mostrarErroresNativos(form);
         return;
     }
 
@@ -26,17 +30,28 @@ form.addEventListener("submit", async (e) => {
         const respuesta = await fetch("../api/login.php", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(datos),
+            body: JSON.stringify({
+                email: correo.value,
+                password: contrasena.value,
+            }),
         });
         const resultado = await respuesta.json();
 
         if (!respuesta.ok) {
-            error.textContent = resultado.error;
+            await Swal.fire({
+                icon: "error",
+                title: "No se pudo iniciar sesión",
+                text: resultado.error,
+            });
             return;
         }
 
-        window.location.href = "admin.html";
-    } catch (err) {
-        error.textContent = "No se pudo conectar con el servidor. Intenta de nuevo.";
+        window.location.href = destino;
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Sin conexión",
+            text: "No se pudo conectar con el servidor. Intenta de nuevo.",
+        });
     }
 });
