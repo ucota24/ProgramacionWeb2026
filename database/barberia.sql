@@ -36,7 +36,7 @@ CREATE TABLE usuarios (
   email    VARCHAR(150) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,              -- hash, nunca texto plano
   rol      VARCHAR(20)  NOT NULL DEFAULT 'cliente',
-  telefono VARCHAR(20)  NULL
+  telefono VARBINARY(255)  NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE citas (

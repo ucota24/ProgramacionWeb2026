@@ -71,6 +71,7 @@ form.addEventListener("submit", async (e) => {
             nombre: datos.nombre,
             email: datos.correo,
             password: datos.contrasena,
+            telefono: datos.telefono,
         }),
     });
     const resultado = await respuesta.json();

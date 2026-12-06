@@ -1,0 +1,94 @@
+body {
+    display: block;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.citas {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--espaciado-c) var(--espaciado-s) var(--espaciado-g);
+}
+
+.citas__encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaciado-s);
+    margin-bottom: var(--espaciado-c);
+}
+
+.citas__titulo {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.citas__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 var(--espaciado-c);
+    padding: 0;
+    list-style: none;
+}
+
+.cita {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espaciado-s);
+    padding: 12px 20px;
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    color: var(--texto);
+}
+
+.cita__datos,
+.cita__lado {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cita__lado {
+    align-items: flex-end;
+}
+
+.cita__servicio {
+    font-weight: 700;
+}
+
+.cita__fecha {
+    text-transform: capitalize;
+}
+
+.cita__barbero,
+.cita__precio {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.citas__boton {
+    display: inline-block;
+    padding: 8px 24px;
+    background-color: var(--panel);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--panel-hover);
+    }
+}
+
+.citas__estado {
+    color: var(--texto-suave);
+}

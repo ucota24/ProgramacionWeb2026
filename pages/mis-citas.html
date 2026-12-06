@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="../assets/icon/logo.jpg">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/box-model.css">
+    <link rel="stylesheet" href="../css/mis-citas.css">
+    <script src="../js/cambiar-tema.js" defer></script>
+    <script type="module" src="../js/mis-citas.js"></script>
+
+    <title>Barbas Barberia | Mis citas</title>
+</head>
+
+<body>
+    <main class="citas" id="citas-contenido" hidden>
+        <header class="citas__encabezado">
+            <a class="reservar__flecha--regresar" href="../index.html" aria-label="Regresar al inicio"></a>
+            <h1 class="citas__titulo">Mis citas</h1>
+            <button class="citas__boton" id="cerrar-sesion" type="button">Cerrar sesión</button>
+        </header>
+
+        <ul class="citas__lista" id="citas-lista"></ul>
+
+        <a class="citas__boton citas__boton--enlace" href="reservar-cita.html">Reservar una cita</a>
+    </main>
+
+    <template id="tpl-cita">
+        <li class="cita">
+            <div class="cita__datos">
+                <span class="cita__servicio"></span>
+                <span class="cita__fecha"></span>
+                <span class="cita__barbero"></span>
+            </div>
+            <div class="cita__lado">
+                <span class="cita__precio"></span>
+                <button class="citas__boton" type="button" data-accion="cancelar">Cancelar</button>
+            </div>
+        </li>
+    </template>
+</body>
+</html>

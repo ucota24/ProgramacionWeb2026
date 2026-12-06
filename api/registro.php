@@ -11,6 +11,7 @@ try {
     $nombre   = trim($datos['nombre'] ?? '');
     $email    = strtolower(trim($datos['email'] ?? ''));
     $password = $datos['password'] ?? '';
+    $telefono = preg_replace('/\D/', '', $datos['telefono'] ?? '');
 
     if (mb_strlen($nombre) < 3) {
         responder(['error' => 'El nombre debe tener al menos 3 caracteres'], 422);
@@ -20,6 +21,10 @@ try {
     }
     if (strlen($password) < 8) {
         responder(['error' => 'La contraseña debe tener al menos 8 caracteres'], 422);
+    }
+
+    if (strlen($telefono) !== 10) {
+        responder(['error' => 'El teléfono debe tener 10 dígitos'], 422);
     }
 
     $pdo = conectar();
@@ -33,14 +38,16 @@ try {
     $hash = password_hash($password, PASSWORD_DEFAULT);
 
     $stmt = $pdo->prepare(
-        'INSERT INTO usuarios (nombre, email, password, rol)
-         VALUES (:nombre, :email, :password, :rol)'
+        'INSERT INTO usuarios (nombre, email, password, rol, telefono)
+         VALUES (:nombre, :email, :password, :rol, AES_ENCRYPT(:telefono, :clave))'
     );
     $stmt->execute([
         'nombre'   => $nombre,
         'email'    => $email,
         'password' => $hash,
         'rol'      => 'cliente',
+        'telefono' => $telefono,
+        'clave'    => claveCifrado(),
     ]);
 
     $nuevoId = (int) $pdo->lastInsertId();

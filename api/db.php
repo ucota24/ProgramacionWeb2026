@@ -22,3 +22,9 @@ function conectar(): PDO
     ]);
     return $pdo;
 }
+
+function claveCifrado(): string
+{
+    $env = parse_ini_file(__DIR__ . '/../.env');
+    return $env['APP_CLAVE_AES'];
+}
