@@ -39,7 +39,7 @@ const crearItem = (nombre, detalle) => {
 
 /**
  * Convierte una fecha en formato de texto a su representación completa en español.
- */
+ */ 
 const nombreDia = (valor) =>
     new Date(`${valor}T00:00:00`).toLocaleDateString("es-MX", {
         weekday: "long",

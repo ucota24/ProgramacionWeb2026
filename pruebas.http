@@ -17,3 +17,9 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:8000/api/servicios.php?id=9
+
+###
+POST http://localhost:8000/api/registro.php
+Content-Type: application/json
+
+{ "nombre": "Cliente Prueba", "email": "cliente@correo.com", "password": "cl3" }

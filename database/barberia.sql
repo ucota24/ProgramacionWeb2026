@@ -51,9 +51,32 @@ INSERT INTO servicios (nombre, duracion, precio) VALUES
   telefono VARCHAR(20)  NULL
 );
 
+CREATE TABLE citas (
+  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  usuario_id  INT UNSIGNED NOT NULL,
+  servicio_id INT UNSIGNED NOT NULL,
+  barbero_id  INT UNSIGNED NOT NULL,
+  fecha       DATE NOT NULL,
+  hora        TIME NOT NULL,
+  UNIQUE KEY uq_cita_barbero (barbero_id, fecha, hora),
+  CONSTRAINT fk_cita_usuario  FOREIGN KEY (usuario_id)  REFERENCES usuarios(id),
+  CONSTRAINT fk_cita_servicio FOREIGN KEY (servicio_id) REFERENCES servicios(id),
+  CONSTRAINT fk_cita_barbero  FOREIGN KEY (barbero_id)  REFERENCES barberos(id)
+);
+
+CREATE TABLE bitacora_citas (
+  id      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cita_id INT UNSIGNED NOT NULL,
+  accion  VARCHAR(20)  NOT NULL,
+  fecha   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 INSERT INTO usuarios (nombre, email, password, rol)
 VALUES ('Administrador', 'admin@barberia.com', '$2y$12$dHthvEGTobVMDmCCIQeS5efM8L9J9YC3BhHgKKI5lrGh3uZjfnhgq', 'admin'
 );
+
+INSERT INTO citas (usuario_id, servicio_id, barbero_id, fecha, hora)
+VALUES (1, 1, 1, '2026-12-10', '10:00:00');
 
 UPDATE servicios SET imagen = 'corte-clasico.jpg', destacado = 1 WHERE id = 1;
 UPDATE servicios SET imagen = 'perfilado-barba.jpg', destacado = 1 WHERE id = 2;
