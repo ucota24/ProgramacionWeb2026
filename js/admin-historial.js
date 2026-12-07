@@ -1,59 +1,72 @@
-/**
- * Funciones compartidas por las secciones del panel para pintar tablas.
- */
+import { crearFila, mostrarEstadoTabla, formatoFecha, revisarSesion } from "./admin-tabla.js";
+
+const tabla = document.querySelector("#historial-tabla");
 
 /**
- * Crea una fila con una celda por cada valor recibido.
- *
- * Un valor puede ser texto o un elemento del DOM. Si no hay valor se muestra un guion.
+ * Crea la etiqueta de color que indica si la cita fue creada o cancelada.
  */
-export const crearFila = (valores) => {
-    const fila = document.createElement("tr");
+const crearEtiqueta = (accion) => {
+    const etiqueta = document.createElement("span");
+    etiqueta.className = `etiqueta etiqueta--${accion.toLowerCase()}`;
+    etiqueta.textContent = accion === "CREADA" ? "Creada" : "Cancelada";
+    return etiqueta;
+};
 
-    valores.forEach((valor) => {
-        const celda = document.createElement("td");
-        if (valor instanceof Node) {
-            celda.append(valor);
-        } else {
-            celda.textContent = valor ?? "—";
+/**
+ * Convierte la fecha y hora del registro (AAAA-MM-DD HH:MM:SS) a texto legible.
+ */
+const formatoRegistro = (valor) =>
+    new Date(valor.replace(" ", "T")).toLocaleString("es-MX", {
+        dateStyle: "medium",
+        timeStyle: "short",
+    });
+
+/**
+ * Describe la cita del registro. Los registros antiguos no la tienen.
+ */
+const describirCita = (r) =>
+    r.fecha_cita ? `${formatoFecha(r.fecha_cita)} · ${r.hora_cita.slice(0, 5)}` : null;
+
+
+/**
+ * Solicita el historial a la API y construye la tabla.
+ */
+const cargarHistorial = async () => {
+    mostrarEstadoTabla(tabla, 6, "Cargando historial...");
+
+    try {
+        const respuesta = await fetch("../api/historial.php");
+        if (!revisarSesion(respuesta)) return;
+        if (!respuesta.ok) throw new Error("No se pudo leer la API");
+
+        const registros = await respuesta.json();
+
+        if (registros.length === 0) {
+            mostrarEstadoTabla(tabla, 6, "Todavía no hay movimientos.");
+            return;
         }
-        fila.append(celda);
-    });
 
-    return fila;
-};
-
-/**
- * Sustituye el contenido de una tabla por una fila con un mensaje de estado.
- */
-export const mostrarEstadoTabla = (tabla, columnas, mensaje) => {
-    const fila = document.createElement("tr");
-    const celda = document.createElement("td");
-    celda.colSpan = columnas;
-    celda.className = "admin__vacio";
-    celda.textContent = mensaje;
-    fila.append(celda);
-    tabla.replaceChildren(fila);
-};
-
-/**
- * Convierte una fecha en texto (AAAA-MM-DD) a una forma corta en español.
- */
-export const formatoFecha = (valor) =>
-    new Date(`${valor}T00:00:00`).toLocaleDateString("es-MX", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-    });
-
-/**
- * Lleva al inicio de sesión del administrador cuando la API rechaza la sesión.
- */
-export const revisarSesion = (respuesta) => {
-    if (respuesta.status === 401 || respuesta.status === 403) {
-        window.location.href = "login-admin.html";
-        return false;
+        tabla.replaceChildren();
+        registros.forEach((r) => {
+            tabla.append(
+                crearFila([
+                    formatoRegistro(r.fecha),
+                    crearEtiqueta(r.accion),
+                    r.cliente,
+                    r.servicio,
+                    r.barbero,
+                    describirCita(r),
+                ])
+            );
+        });
+    } catch (error) {
+        mostrarEstadoTabla(tabla, 6, "No se pudo cargar el historial. Intenta de nuevo más tarde.");
     }
-    return true;
 };
+
+/**
+ * Carga el historial cada vez que se abre esta pestaña.
+ */
+document.addEventListener("pestana", (e) => {
+    if (e.detail === "historial") cargarHistorial();
+});

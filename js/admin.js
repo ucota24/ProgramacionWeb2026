@@ -8,6 +8,8 @@ const errorForm = document.querySelector("#servicio-error");
 const botonCancelar = document.querySelector("#cancelar-edicion");
 const tabla = document.querySelector("#servicios-tabla");
 const plantilla = document.querySelector("#tpl-fila");
+const pestanas = document.querySelectorAll(".pestana");
+const paneles = document.querySelectorAll(".admin__panel");
 
 let servicios = [];
 
@@ -164,14 +166,39 @@ tabla.addEventListener("click", async (e) => {
 });
 
 /**
- * Verifica si existe una sesión activa antes de mostrar el panel administrativo.
+ * Muestra el panel indicado, marca su pestaña y avisa a las demás secciones.
+ */
+const mostrarPestana = (nombre) => {
+    pestanas.forEach((p) => {
+        p.setAttribute("aria-selected", String(p.dataset.pestana === nombre));
+    });
+    paneles.forEach((p) => {
+        p.hidden = p.dataset.panel !== nombre;
+    });
+    document.dispatchEvent(new CustomEvent("pestana", { detail: nombre }));
+};
+
+document.querySelector(".pestanas").addEventListener("click", (e) => {
+    const boton = e.target.closest(".pestana");
+    if (boton) mostrarPestana(boton.dataset.pestana);
+});
+
+/**
+ * Carga los servicios cada vez que se abre la pestaña del catálogo.
+ */
+document.addEventListener("pestana", (e) => {
+    if (e.detail === "catalogo") cargarServicios();
+});
+
+/**
+ * Verifica si existe una sesión de administrador antes de mostrar el panel.
  */
 const verificarSesion = async () => {
     try {
         const respuesta = await fetch("../api/sesion.php");
         if (!respuesta.ok) throw new Error("Sin sesión");
         contenido.hidden = false;
-        cargarServicios();
+        mostrarPestana("citas");
     } catch (error) {
         window.location.href = "login-admin.html";
     }

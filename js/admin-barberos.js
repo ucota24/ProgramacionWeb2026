@@ -150,4 +150,9 @@ tabla.addEventListener("click", async (e) => {
     }
 });
 
-cargarBarberos();
+/**
+ * Carga los barberos cada vez que se abre la pestaña del catálogo.
+ */
+document.addEventListener("pestana", (e) => {
+    if (e.detail === "catalogo")cargarBarberos();
+});
