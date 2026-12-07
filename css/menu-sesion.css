@@ -1,0 +1,89 @@
+/* Enlaces de sesión cuando no hay sesión iniciada. */
+.menu__sesion .menu__enlace {
+    margin: 0 8px;
+}
+
+/* Menú desplegable del usuario con sesión iniciada. */
+.menu__usuario {
+    position: relative;
+    display: inline-block;
+}
+
+.menu__nombre {
+    padding: 8px 4px;
+    list-style: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom-color 0.3s, color 0.3s;
+
+    &:hover,
+    &:focus-visible {
+        border-bottom-color: var(--color-cafe);
+        color: var(--color-cafe);
+    }
+
+    &:focus-visible {
+        outline: 3px solid cornflowerblue;
+        outline-offset: 2px;
+    }
+
+    &::after {
+        content: " ▾";
+    }
+}
+
+.menu__nombre::-webkit-details-marker {
+    display: none;
+}
+
+.menu__usuario[open] .menu__nombre::after {
+    content: " ▴";
+}
+
+/* El panel se muestra dentro de la lista del menú en celular. */
+.menu__panel {
+    margin-top: 8px;
+    padding: 8px 0;
+    background-color: rgb(30, 30, 30);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.menu__panel a,
+.menu__panel button {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    font: inherit;
+    color: var(--color-blanco);
+    text-align: center;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: var(--color-cafe);
+    }
+}
+
+/* En pantallas grandes el panel flota debajo del nombre. */
+@media (min-width: 768px) {
+    .menu__panel {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 20;
+        min-width: 13rem;
+        margin-top: 6px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .menu__panel a,
+    .menu__panel button {
+        text-align: left;
+    }
+}

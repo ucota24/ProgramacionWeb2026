@@ -5,11 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Tu lugar de confianza para cortes de cabello y cuidado personal. Reserva tu cita en línea y disfruta de un servicio profesional en Barbas Barberia.">
+    
     <link rel="icon" type="image/jpeg" href="assets/icon/logo-2.jpg">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/box-model.css">
+    <link rel="stylesheet" href="css/menu-sesion.css">
+
     <script src="js/index.js" defer></script>
     <script src="js/cambiar-tema.js" defer></script>
+    <script type="module" src="js/menu-sesion.js"></script>
 
     <meta property="og:title" content="Barbas Barberia">
     <meta property="og:description" content="Tu lugar de confianza para cortes de cabello y cuidado personal. Reserva tu cita en línea.">
@@ -30,8 +34,10 @@
                 <li><a class="menu__enlace" href="index.html">Inicio</a></li>
                 <li><a class="menu__enlace" href="#servicios">Servicios</a></li>
                 <li><a class="menu__enlace" href="#info-barberia">Ubicacion</a></li>
-                <li><a class="menu__enlace" href="pages/mis-citas.html">Mis citas</a></li>
-                <li><a class="menu__enlace" href="pages/login.html">Iniciar sesión</a></li>
+                <li id="menu-sesion" class="menu__sesion">
+                    <a class="menu__enlace" href="pages/formulario-registro.html">Registrate</a>
+                    <a class="menu__enlace" href="pages/login.html">Iniciar sesión</a>
+                </li>
             </ul>
         </nav>
 
