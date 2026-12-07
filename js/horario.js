@@ -122,6 +122,51 @@ const marcarGuardados = () => {
 };
 
 /**
+ * Convierte una hora como "9:00 a.m." al formato de 24 horas "09:00".
+ */
+const aHora24 = (texto) => {
+    const [, h, m, periodo] = texto.match(/(\d+):(\d+)\s*([ap])/i);
+    let hora = Number(h) % 12;
+    if (periodo.toLowerCase() === "p") hora += 12;
+    return `${String(hora).padStart(2, "0")}:${m}`;
+};
+
+/**
+ * Consulta qué horas ya tiene tomadas el barbero en el día elegido y las deshabilita.
+ *
+ * Si la hora que el cliente tenía marcada se ocupó, la desmarca.
+ */
+const marcarOcupadas = async () => {
+    const radiosHora = document.querySelectorAll('input[name="hora"]');
+    radiosHora.forEach((r) => (r.disabled = false));
+
+    if (!horario.dia || !barbero) return;
+
+    try {
+        const respuesta = await fetch(
+            `../api/horarios.php?barbero_id=${barbero.id}&fecha=${horario.dia}`
+        );
+        if (!respuesta.ok) throw new Error("No se pudo leer la API");
+        const ocupadas = await respuesta.json();
+
+        radiosHora.forEach((r) => {
+            if (!ocupadas.includes(aHora24(r.value))) return;
+
+            r.disabled = true;
+            if (r.checked) {
+                r.checked = false;
+                horario.hora = null;
+                localStorage.setItem("horario", JSON.stringify(horario));
+                renderResumen();
+            }
+        });
+    } catch (error) {
+        // Si falla la consulta las horas quedan habilitadas; al reservar,
+        // la base de datos rechaza cualquier choque de horario.
+    }
+};
+
+/**
  * Carga los horarios desde el archivo JSON y actualiza la selección y el resumen.
  */
 const cargarHoras = async () => {
@@ -129,6 +174,7 @@ const cargarHoras = async () => {
     const horas = await respuesta.json();
     renderHoras(horas);
     marcarGuardados();
+    await marcarOcupadas();
     renderResumen();
 };
 
@@ -139,6 +185,7 @@ seccionHorario.addEventListener("change", (e) => {
     horario[e.target.name] = e.target.value;
     localStorage.setItem("horario", JSON.stringify(horario));
     renderResumen();
+    if (e.target.name === "dia") marcarOcupadas();
 });
 
 const botonContinuar = document.querySelector(".lateral__continuar");
@@ -210,6 +257,7 @@ botonContinuar.addEventListener("click", async() => {
                 title: "No se pudo reservar",
                 text: resultado.error,
             });
+            if (respuesta.status === 409) marcarOcupadas();
             return;
         }
 
