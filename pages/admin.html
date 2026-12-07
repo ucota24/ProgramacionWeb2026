@@ -174,8 +174,12 @@
                 </div>
 
                 <div class="admin__campo">
-                    <label for="servicio-imagen">Imagen (nombre del archivo)</label>
-                    <input class="admin__entrada" type="text" id="servicio-imagen" name="imagen" placeholder="corte-clasico.webp">
+                    <label for="servicio-imagen">Imagen</label>
+                    <input class="admin__entrada" type="file" id="servicio-imagen" 
+                        accept="image/jpeg,image/png,image/webp">
+                    <input type="hidden" name="imagen">
+                    <img class="admin__vista-previa" id="servicio-vista-previa" 
+                        alt="Vista previa de la imagen" hidden>
                 </div>
 
                 <div class="admin__campo admin__campo--casilla">
@@ -214,8 +218,12 @@
                 </div>
 
                 <div class="admin__campo">
-                    <label for="barbero-foto">Foto (nombre del archivo)</label>
-                    <input class="admin__entrada" type="text" id="barbero-foto" name="foto" placeholder="barbero1.jpg">
+                    <label for="barbero-foto">Foto</label>
+                    <input class="admin__entrada" type="file" id="barbero-foto" name="foto" 
+                        accept="image/jpeg,image/png,image/webp">
+                    <input type="hidden" name="foto">
+                    <img class="admin__vista-previa" id="barbero-vista-previa" 
+                        alt="Vista previa de la foto" hidden>
                 </div>
 
                 <span class="admin__error" id="barbero-error"></span>

@@ -38,8 +38,8 @@ function validarServicio(array $datos): array
         responder(['error' => 'El precio debe ser un número positivo'], 422);
     }
 
-    if ($imagen !== '' && !preg_match('/^[\w-]+\.(jpg|jpeg|png|webp)$/i', $imagen)) {
-        responder(['error' => 'La imagen debe ser el nombre de un archivo, por ejemplo corte.webp'], 422);
+    if ($imagen !== '' && !preg_match('/^subidas\/[\w-]+\.(jpg|jpeg|png|webp)$/i', $imagen)) {
+        responder(['error' => 'La imagen debe ser una imagen JPG, PNG o WebP'], 422);
     }
     if ($destacado === 1 && $imagen === '') {
         responder(['error' => 'Un servicio destacado necesita una imagen'], 422);
@@ -88,8 +88,13 @@ function validarBarbero(array $datos): array
     if ($especialidad === '') {
         responder(['error' => 'La especialidad es obligatoria'], 422);
     }
-    if (!preg_match('/^[\w-]+\.(jpg|jpeg|png|webp)$/i', $foto)) {
-        responder(['error' => 'La foto debe ser el nombre de una imagen, por ejemplo barbero1.jpg'], 422);
+
+    if ($foto === '') {
+    responder(['error' => 'Elige una foto para el barbero'], 422);
+    }
+
+    if (!preg_match('/^subidas\/[\w-]+\.(jpg|jpeg|png|webp)$/i', $foto)) {
+        responder(['error' => 'La foto debe ser una imagen JPG, PNG o WebP'], 422);
     }
 
     return [$nombre, $especialidad, $foto];

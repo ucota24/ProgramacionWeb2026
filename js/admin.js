@@ -1,4 +1,5 @@
 import Swal from "../node_modules/sweetalert2/dist/sweetalert2.esm.all.js";
+import { subirImagen, activarVistaPrevia } from "./admin-imagen.js";
 
 const contenido = document.querySelector("#admin-contenido");
 const botonSalir = document.querySelector("#cerrar-sesion");
@@ -8,6 +9,8 @@ const form = document.querySelector("#form-servicio");
 const formTitulo = document.querySelector("#form-titulo");
 const errorForm = document.querySelector("#servicio-error");
 const botonCancelar = document.querySelector("#cancelar-edicion");
+const entradaImagen = document.querySelector("#servicio-imagen");
+const vistaPrevia = document.querySelector("#servicio-vista-previa");
 const tabla = document.querySelector("#servicios-tabla");
 const plantilla = document.querySelector("#tpl-fila");
 const pestanas = document.querySelectorAll(".pestana");
@@ -68,6 +71,8 @@ const restablecer = () => {
     form.elements.id.value = "";
     formTitulo.textContent = "Agregar servicio";
     errorForm.textContent = "";
+    vistaPrevia.hidden = true;
+    vistaPrevia.removeAttribute("src"); 
 };
 
 /**
@@ -79,6 +84,10 @@ const entrarEdicion = (s) => {
     form.elements.duracion.value = s.duracion;
     form.elements.precio.value = s.precio;
     form.elements.imagen.value = s.imagen ?? "";
+    if (s.imagen) {
+        vistaPrevia.src = `../assets/img/${s.imagen}`;
+        vistaPrevia.hidden = false;
+    }
     form.elements.destacado.checked = s.destacado === 1;
     formTitulo.textContent = "Editar servicio";
     dialogo.showModal();
@@ -87,6 +96,7 @@ const entrarEdicion = (s) => {
 botonAgregar.addEventListener("click", () => dialogo.showModal());
 botonCancelar.addEventListener("click", () => dialogo.close());
 dialogo.addEventListener("close", restablecer);
+activarVistaPrevia(entradaImagen, vistaPrevia);
 
 /**
  * Envía los datos del formulario para agregar o actualizar un servicio.
@@ -102,6 +112,17 @@ form.addEventListener("submit", async (e) => {
     datos.destacado = form.elements.destacado.checked;
     const editando = datos.id !== "";
     datos.precio = Number(datos.precio);
+
+    // Si se eligió una imagen nueva, se sube primero y se guarda su nombre.
+    const archivo = entradaImagen.files[0];
+    if (archivo) {
+        try {
+            datos.imagen = await subirImagen(archivo);
+        } catch (error) {
+            errorForm.textContent = error.message;
+            return;
+        }
+    }
 
     try {
         const respuesta = await fetch(

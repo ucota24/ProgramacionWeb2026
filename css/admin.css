@@ -40,10 +40,17 @@ body {
     font-weight: 700;
 }
 
+.admin__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-g);
+}
+
 /* Oculta los elementos de la interfaz cuando tienen el atributo hidden. */
 .admin [hidden] {
     display: none;
 }
+
 
 .pestanas {
     display: flex;
@@ -256,4 +263,29 @@ body {
 
 .dialogo__contenido {
     padding: var(--espaciado-c);
+}
+
+.admin__vista-previa {
+    display: block;
+    max-width: 100%;
+    max-height: 160px;
+    margin-top: 8px;
+    object-fit: cover;
+    border: 2px solid var(--texto-suave);
+    border-radius: 10px;
+}
+
+.admin__vista-previa[hidden] {
+    display: none;
+}
+
+.admin__entrada::file-selector-button {
+    margin-right: 12px;
+    padding: 4px 12px;
+    font: inherit;
+    color: var(--texto);
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    cursor: pointer;
 }

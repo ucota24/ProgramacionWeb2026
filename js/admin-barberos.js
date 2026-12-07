@@ -1,4 +1,5 @@
 import Swal from "../node_modules/sweetalert2/dist/sweetalert2.esm.all.js";
+import { subirImagen, activarVistaPrevia } from "./admin-imagen.js";
 
 const dialogo = document.querySelector("#dialogo-barbero");
 const botonAgregar = document.querySelector("#abrir-barbero");
@@ -6,6 +7,8 @@ const form = document.querySelector("#form-barbero");
 const formTitulo = document.querySelector("#barbero-form-titulo");
 const errorForm = document.querySelector("#barbero-error");
 const botonCancelar = document.querySelector("#cancelar-barbero");
+const entradaFoto = document.querySelector("#barbero-foto");
+const vistaPrevia = document.querySelector("#barbero-vista-previa");
 const tabla = document.querySelector("#barberos-tabla");
 const plantilla = document.querySelector("#tpl-fila-barbero");
 
@@ -63,6 +66,8 @@ const restablecer = () => {
     form.elements.id.value = "";
     formTitulo.textContent = "Agregar barbero";
     errorForm.textContent = "";
+    vistaPrevia.hidden = true;
+    vistaPrevia.removeAttribute("src");
 };
 
 /**
@@ -73,6 +78,8 @@ const entrarEdicion = (b) => {
     form.elements.nombre.value = b.nombre;
     form.elements.especialidad.value = b.especialidad;
     form.elements.foto.value = b.foto;
+    vistaPrevia.src = `../assets/img/${b.foto}`;
+    vistaPrevia.hidden = false;
     formTitulo.textContent = "Editar barbero";
     dialogo.showModal();
 };
@@ -83,6 +90,8 @@ botonCancelar.addEventListener("click", () => dialogo.close());
 
 dialogo.addEventListener("close", restablecer);
 
+activarVistaPrevia(entradaFoto, vistaPrevia);
+
 /**
  * Envía el formulario para agregar o actualizar un barbero.
  */
@@ -92,6 +101,16 @@ form.addEventListener("submit", async (e) => {
 
     const datos = Object.fromEntries(new FormData(form));
     const editando = datos.id !== "";
+
+    const archivo = entradaFoto.files[0];
+    if (archivo) {
+        try {
+            datos.foto = await subirImagen(archivo);
+        } catch (error) {
+            errorForm.textContent = error.message;
+            return;
+        }
+    }
 
     try {
         const respuesta = await fetch(
