@@ -2,6 +2,8 @@ import Swal from "../node_modules/sweetalert2/dist/sweetalert2.esm.all.js";
 
 const contenido = document.querySelector("#admin-contenido");
 const botonSalir = document.querySelector("#cerrar-sesion");
+const dialogo = document.querySelector("#dialogo-servicio");
+const botonAgregar = document.querySelector("#abrir-servicio");
 const form = document.querySelector("#form-servicio");
 const formTitulo = document.querySelector("#form-titulo");
 const errorForm = document.querySelector("#servicio-error");
@@ -58,6 +60,17 @@ const cargarServicios = async () => {
 };
 
 /**
+ * Deja el formulario vacío y en modo "agregar". Se ejecuta cada vez que la
+ * ventana se cierra, sea por Guardar, Cancelar o la tecla Escape.
+ */
+const restablecer = () => {
+    form.reset();
+    form.elements.id.value = "";
+    formTitulo.textContent = "Agregar servicio";
+    errorForm.textContent = "";
+};
+
+/**
  * Carga los datos de un servicio en el formulario para habilitar su edición.
  */
 const entrarEdicion = (s) => {
@@ -68,20 +81,12 @@ const entrarEdicion = (s) => {
     form.elements.imagen.value = s.imagen ?? "";
     form.elements.destacado.checked = s.destacado === 1;
     formTitulo.textContent = "Editar servicio";
-    botonCancelar.hidden = false;
-    form.elements.nombre.focus();
+    dialogo.showModal();
 };
 
-/**
- * Restablece el formulario y sale del modo de edición.
- */
-const salirEdicion = () => {
-    form.reset();
-    form.elements.id.value = "";
-    formTitulo.textContent = "Agregar servicio";
-    botonCancelar.hidden = true;
-    errorForm.textContent = "";
-};
+botonAgregar.addEventListener("click", () => dialogo.showModal());
+botonCancelar.addEventListener("click", () => dialogo.close());
+dialogo.addEventListener("close", restablecer);
 
 /**
  * Envía los datos del formulario para agregar o actualizar un servicio.
@@ -114,17 +119,12 @@ form.addEventListener("submit", async (e) => {
             return;
         }
 
-        salirEdicion();
+        dialogo.close();
         cargarServicios();
     } catch (error) {
         errorForm.textContent = "No se pudo conectar con el servidor. Intenta de nuevo.";
     }
 });
-
-/**
- * Restablece el formulario y cancela el modo de edición.
- */
-botonCancelar.addEventListener("click", salirEdicion);
 
 /**
  * Gestiona las acciones de editar o eliminar asociadas a una fila.

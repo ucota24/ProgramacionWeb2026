@@ -13,12 +13,16 @@
     <script type="module" src="../js/admin-citas.js"></script>
     <script type="module" src="../js/admin-historial.js"></script>
     <script type="module" src="../js/admin-clientes.js"></script>
+
     <script type="module" src="../js/admin.js"></script>
     
     <title>Barbas Barberia | Panel de administración</title>
 </head>
 
 <body>
+
+    <button class="menu__tema" type="button" aria-label="Cambiar tema"></button>
+
     <main class="admin" id="admin-contenido" hidden>
         <header class="admin__encabezado">
             <h1 class="admin__titulo">Panel de administración</h1>
@@ -102,52 +106,12 @@
             </div>
         </section>
 
-        <!-- Catálogo: servicios y barberos (CRUD que ya tenías) -->
         <section class="admin__panel" role="tabpanel" data-panel="catalogo" hidden>
             <div class="admin__tarjeta">
-                <h2 class="admin__subtitulo" id="form-titulo">Agregar servicio</h2>
-
-                <form class="admin__form" id="form-servicio" novalidate>
-                    <input type="hidden" name="id">
-
-                    <div class="admin__campo">
-                        <label for="servicio-nombre">Nombre</label>
-                        <input class="admin__entrada" type="text" id="servicio-nombre" name="nombre">
-                    </div>
-
-                    <div class="admin__campo">
-                        <label for="servicio-duracion">Duración</label>
-                        <input class="admin__entrada" type="text" id="servicio-duracion" name="duracion" placeholder="45 minutos">
-                    </div>
-
-                    <div class="admin__campo">
-                        <label for="servicio-precio">Precio</label>
-                        <input class="admin__entrada" type="number" id="servicio-precio" name="precio">
-                    </div>
-
-                    <div class="admin__campo">
-                        <label for="servicio-imagen">Imagen (nombre del archivo)</label>
-                        <input class="admin__entrada" type="text" id="servicio-imagen" name="imagen" placeholder="corte-clasico.webp">
-                    </div>
-
-                    <div class="admin__campo admin__campo--casilla">
-                        <label>
-                            <input type="checkbox" id="servicio-destacado" name="destacado">
-                            Mostrar como destacado en el inicio
-                        </label>
-                    </div>
-
-                    <span class="admin__error" id="servicio-error"></span>
-
-                    <div class="admin__acciones">
-                        <button class="admin__boton" type="submit">Guardar servicio</button>
-                        <button class="admin__boton" type="button" id="cancelar-edicion" hidden>Cancelar</button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="admin__tarjeta">
-                <h2 class="admin__subtitulo">Servicios</h2>
+                <div class="admin__tarjeta-encabezado">
+                    <h2 class="admin__subtitulo">Servicios</h2>
+                    <button class="admin__boton" id="abrir-servicio" type="button">Agregar servicio</button>
+                </div>
                 <div class="admin__tabla-contenedor">
                     <table class="admin__tabla">
                         <thead>
@@ -165,37 +129,10 @@
             </div>
 
             <div class="admin__tarjeta">
-                <h2 class="admin__subtitulo" id="barbero-form-titulo">Agregar barbero</h2>
-
-                <form class="admin__form" id="form-barbero" novalidate>
-                    <input type="hidden" name="id">
-
-                    <div class="admin__campo">
-                        <label for="barbero-nombre">Nombre</label>
-                        <input class="admin__entrada" type="text" id="barbero-nombre" name="nombre">
-                    </div>
-
-                    <div class="admin__campo">
-                        <label for="barbero-especialidad">Especialidad</label>
-                        <input class="admin__entrada" type="text" id="barbero-especialidad" name="especialidad">
-                    </div>
-
-                    <div class="admin__campo">
-                        <label for="barbero-foto">Foto (nombre del archivo)</label>
-                        <input class="admin__entrada" type="text" id="barbero-foto" name="foto" placeholder="barbero1.jpg">
-                    </div>
-
-                    <span class="admin__error" id="barbero-error"></span>
-
-                    <div class="admin__acciones">
-                        <button class="admin__boton" type="submit">Guardar barbero</button>
-                        <button class="admin__boton" type="button" id="cancelar-barbero" hidden>Cancelar</button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="admin__tarjeta">
-                <h2 class="admin__subtitulo">Barberos</h2>
+                <div class="admin__tarjeta-encabezado">
+                    <h2 class="admin__subtitulo">Barberos</h2>
+                    <button class="admin__boton" id="abrir-barbero" type="button">Agregar barbero</button>
+                </div>
                 <div class="admin__tabla-contenedor">
                     <table class="admin__tabla">
                         <thead>
@@ -212,6 +149,84 @@
             </div>
         </section>
     </main>
+
+    <!-- Ventana para agregar o editar un servicio -->
+    <dialog class="dialogo" id="dialogo-servicio" aria-labelledby="form-titulo">
+        <div class="dialogo__contenido">
+            <h2 class="admin__subtitulo" id="form-titulo">Agregar servicio</h2>
+
+            <form class="admin__form" id="form-servicio" novalidate>
+                <input type="hidden" name="id">
+
+                <div class="admin__campo">
+                    <label for="servicio-nombre">Nombre</label>
+                    <input class="admin__entrada" type="text" id="servicio-nombre" name="nombre">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="servicio-duracion">Duración</label>
+                    <input class="admin__entrada" type="text" id="servicio-duracion" name="duracion" placeholder="45 minutos">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="servicio-precio">Precio</label>
+                    <input class="admin__entrada" type="number" id="servicio-precio" name="precio">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="servicio-imagen">Imagen (nombre del archivo)</label>
+                    <input class="admin__entrada" type="text" id="servicio-imagen" name="imagen" placeholder="corte-clasico.webp">
+                </div>
+
+                <div class="admin__campo admin__campo--casilla">
+                    <label>
+                        <input type="checkbox" id="servicio-destacado" name="destacado">
+                        Mostrar como destacado en el inicio
+                    </label>
+                </div>
+
+                <span class="admin__error" id="servicio-error"></span>
+
+                <div class="admin__acciones">
+                    <button class="admin__boton" type="submit">Guardar servicio</button>
+                    <button class="admin__boton" type="button" id="cancelar-edicion">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Ventana para agregar o editar un barbero -->
+    <dialog class="dialogo" id="dialogo-barbero" aria-labelledby="barbero-form-titulo">
+        <div class="dialogo__contenido">
+            <h2 class="admin__subtitulo" id="barbero-form-titulo">Agregar barbero</h2>
+
+            <form class="admin__form" id="form-barbero" novalidate>
+                <input type="hidden" name="id">
+
+                <div class="admin__campo">
+                    <label for="barbero-nombre">Nombre</label>
+                    <input class="admin__entrada" type="text" id="barbero-nombre" name="nombre">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="barbero-especialidad">Especialidad</label>
+                    <input class="admin__entrada" type="text" id="barbero-especialidad" name="especialidad">
+                </div>
+
+                <div class="admin__campo">
+                    <label for="barbero-foto">Foto (nombre del archivo)</label>
+                    <input class="admin__entrada" type="text" id="barbero-foto" name="foto" placeholder="barbero1.jpg">
+                </div>
+
+                <span class="admin__error" id="barbero-error"></span>
+
+                <div class="admin__acciones">
+                    <button class="admin__boton" type="submit">Guardar barbero</button>
+                    <button class="admin__boton" type="button" id="cancelar-barbero">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
 
     <template id="tpl-fila">
         <tr>

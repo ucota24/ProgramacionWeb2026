@@ -106,8 +106,8 @@ body {
     font-family: inherit;
     font-size: 1rem;
     color: var(--texto);
-    background-color: var(--tarjeta);
-    border: 1px solid var(--borde);
+    background-color: var(--fondo);
+    border: 1px solid var(--texto-suave);
     border-radius: 10px;
 }
 
@@ -116,7 +116,7 @@ body {
 }
 
 .admin__entrada:focus-visible {
-    outline: 3px solid cornflowerblue;
+    outline: 1px solid cornflowerblue;
     outline-offset: 2px;
 }
 
@@ -221,4 +221,39 @@ body {
 .etiqueta--cancelada {
     color: var(--peligro);
     background-color: var(--peligro-fondo);
+}
+
+/* Encabezado de las tarjetas del catálogo: título y botón para agregar. */
+.admin__tarjeta-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espaciado-s);
+    margin-bottom: var(--espaciado-s);
+}
+
+.admin__tarjeta-encabezado .admin__subtitulo {
+    margin: 0;
+}
+
+/* Ventanas modales para agregar o editar servicios y barberos. */
+.dialogo {
+    width: min(640px, 92vw);
+    max-height: 90vh;
+    padding: 0;
+    overflow: auto;
+    color: var(--texto);
+    background-color: var(--panel);
+    border: 2px solid rgb(11, 11, 11);
+    border-radius: 5px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.dialogo::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dialogo__contenido {
+    padding: var(--espaciado-c);
 }

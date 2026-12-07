@@ -1,5 +1,7 @@
 import Swal from "../node_modules/sweetalert2/dist/sweetalert2.esm.all.js";
 
+const dialogo = document.querySelector("#dialogo-barbero");
+const botonAgregar = document.querySelector("#abrir-barbero");
 const form = document.querySelector("#form-barbero");
 const formTitulo = document.querySelector("#barbero-form-titulo");
 const errorForm = document.querySelector("#barbero-error");
@@ -53,6 +55,17 @@ const cargarBarberos = async () => {
 };
 
 /**
+ * Deja el formulario vacío y en modo "agregar". Se ejecuta cada vez que la
+ * ventana se cierra, sea por Guardar, Cancelar o la tecla Escape.
+ */
+const restablecer = () => {
+    form.reset();
+    form.elements.id.value = "";
+    formTitulo.textContent = "Agregar barbero";
+    errorForm.textContent = "";
+};
+
+/**
  * Carga los datos de un barbero en el formulario para editarlo.
  */
 const entrarEdicion = (b) => {
@@ -61,20 +74,14 @@ const entrarEdicion = (b) => {
     form.elements.especialidad.value = b.especialidad;
     form.elements.foto.value = b.foto;
     formTitulo.textContent = "Editar barbero";
-    botonCancelar.hidden = false;
-    form.elements.nombre.focus();
+    dialogo.showModal();
 };
 
-/**
- * Restablece el formulario y sale del modo de edición.
- */
-const salirEdicion = () => {
-    form.reset();
-    form.elements.id.value = "";
-    formTitulo.textContent = "Agregar barbero";
-    botonCancelar.hidden = true;
-    errorForm.textContent = "";
-};
+botonAgregar.addEventListener("click", () => dialogo.showModal());
+
+botonCancelar.addEventListener("click", () => dialogo.close());
+
+dialogo.addEventListener("close", restablecer);
 
 /**
  * Envía el formulario para agregar o actualizar un barbero.
@@ -102,14 +109,12 @@ form.addEventListener("submit", async (e) => {
             return;
         }
 
-        salirEdicion();
+        dialogo.close();
         cargarBarberos();
     } catch (error) {
         errorForm.textContent = "No se pudo conectar con el servidor. Intenta de nuevo.";
     }
 });
-
-botonCancelar.addEventListener("click", salirEdicion);
 
 /**
  * Gestiona las acciones de editar o eliminar de cada fila de la tabla.
